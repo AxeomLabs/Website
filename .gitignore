@@ -6,7 +6,7 @@ node_modules/
 .env.local
 Thumbs.db
 
-# Build output — deploy from CI, don't commit
+# Generated build output
 dist/
 
 # Archives & temp files
@@ -18,7 +18,7 @@ backup_vanilla/
 # PDFs and personal files
 *.pdf
 
-# Internal AxeomLabs Docs — DO NOT COMMIT
+# Internal AxeomLabs documents stay local
 ARCHITECTURE.md
 DEVELOPMENT.md
 AI_CONTEXT.md

@@ -1,0 +1,186 @@
+/* A complete document if scripts are off, filtered or still loading. */
+html:not(.interactive) {
+  scroll-behavior: auto;
+  & *,
+  & *::after,
+  & *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+  &
+    :is(
+      .stage > :not(.chapter),
+      .toggle,
+      .inspect,
+      .enquiry form,
+      .gallery .photo-bar,
+      .filters,
+      .footer-nav nav > button,
+      .skill button span:last-child
+    ) {
+    display: none;
+  }
+  & header {
+    position: absolute;
+    background: var(--ink);
+  }
+  & .research-areas[hidden],
+  & .skill [hidden] {
+    display: block;
+  }
+  & .skill button {
+    cursor: default;
+    pointer-events: none;
+  }
+
+  & .page-hero .wrap {
+    padding-top: 0;
+  }
+  & .enquiry .pair {
+    grid-template-columns: 1fr;
+  }
+}
+.plain-menu {
+  display: none;
+}
+@media (max-width: 890px) {
+  html:not(.interactive) .plain-menu {
+    display: block;
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .plain-menu summary {
+    cursor: pointer;
+    display: grid;
+    place-content: center;
+    gap: 6px;
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+    list-style: none;
+  }
+  .plain-menu summary::-webkit-details-marker {
+    display: none;
+  }
+  .plain-menu span {
+    width: 23px;
+    height: 1.5px;
+    background: white;
+  }
+  .plain-menu[open] + nav {
+    display: block;
+  }
+  .plain-menu[open] span:first-child {
+    transform: translateY(3.75px) rotate(45deg);
+  }
+  .plain-menu[open] span:last-child {
+    transform: translateY(-3.75px) rotate(-45deg);
+  }
+}
+/* Frames from the same local models keep the story intact without WebGL. */
+.mission {
+  --still-0: url('/assets/stills/0.webp');
+  --still-1: url('/assets/stills/1.webp');
+  --still-2: url('/assets/stills/2.webp');
+  --still-3: url('/assets/stills/3.webp');
+}
+@media (max-width: 700px) and (aspect-ratio < 23/20) {
+  .mission {
+    --still-0: url('/assets/stills/0-mobile.webp');
+    --still-1: url('/assets/stills/1-mobile.webp');
+    --still-2: url('/assets/stills/2-mobile.webp');
+    --still-3: url('/assets/stills/3-mobile.webp');
+  }
+}
+:is(html:not(.interactive) .mission, .mission.still) {
+  height: auto;
+  margin-bottom: 0;
+  --stride: var(--scene);
+  & .stage {
+    display: block;
+    position: static;
+    height: auto;
+    overflow: visible;
+  }
+  & .stage::before,
+  & .stage::after,
+  & .stage > :not(.chapter) {
+    display: none;
+  }
+  & .chapter {
+    position: relative;
+    z-index: auto;
+    pointer-events: auto;
+    opacity: 1 !important;
+    min-height: var(--scene);
+    height: auto;
+    scroll-margin: 0;
+    --shift: 0 !important;
+    --focus: 0 !important;
+    background:
+      linear-gradient(#040609 0%, transparent 13%, transparent 87%, #040609 100%),
+      var(--frame) center/contain no-repeat;
+  }
+  & .intro {
+    --frame: var(--still-0);
+  }
+  & .question {
+    --frame: var(--still-1);
+  }
+  & [data-shot='field'] {
+    --frame: var(--still-2);
+  }
+  & [data-shot='precision'] {
+    --frame: var(--still-3);
+  }
+  @media (max-width: 700px) and (aspect-ratio < 23/20) {
+    & .chapter {
+      background-position: center top;
+    }
+    & .chapter .wrap {
+      padding-bottom: 40px;
+    }
+    & .chapter::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(90deg, #040609, transparent 16%, transparent 84%, #040609) center
+        top/calc(var(--scene) * 0.478) var(--scene) no-repeat;
+    }
+    & .chapter {
+      background-size:
+        100% 100%,
+        auto var(--scene);
+    }
+    & .chapter .wrap {
+      position: relative;
+    }
+  }
+}
+
+.photo-links {
+  display: flex;
+  gap: 16px 28px;
+  flex-wrap: wrap;
+  padding-block: 25px;
+  border-top: 1px solid var(--line);
+}
+.photo-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+}
+.interactive .photo-links {
+  display: none;
+}
+
+.interactive .mission:not(.still) .film-link,
+html:not(.interactive) .mission .hero-text .actions a[href='/contact'],
+.mission.still .hero-text .actions a[href='/contact'] {
+  display: none;
+}
+.film-link {
+  line-height: 1.3;
+}

@@ -1,17 +1,36 @@
-# React + Vite
+# AxeomLabs
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The [AxeomLabs website](https://www.axeomlabs.in/) presents the company's work on space robotics, remote inspection, material handling and autonomous construction.
 
-Currently, two official plugins are available:
+## Development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Use Node.js 22.12 or newer and npm.
 
-## React Compiler
+```sh
+npm ci
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The development server listens on [port 5198](http://127.0.0.1:5198/). To check the static build locally, run the following commands.
 
-## Expanding the ESLint configuration
+```sh
+npm test
+npm run test:browser
+npm run preview
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-# Website
+- `npm test` runs ESLint, builds the site and checks page metadata, structured data, the sitemap, internal links, assets and the compressed JavaScript size.
+- `npm run test:browser` starts an isolated preview and runs browser tests against the build. Set `BROWSER_PATH` to a local Chromium browser executable. The default is Brave on macOS. Test submissions are intercepted locally.
+- `npm run preview` serves the build on [port 5199](http://127.0.0.1:5199/).
+
+## Rendering
+
+Every page ships complete HTML. The homepage uses a Three.js scene with an articulated arm and lunar terrain. Scroll through the chapters, use the chapter controls, or drag to rotate the models. Reduced motion disables automatic rotation and camera travel.
+
+If WebGL 2 is unavailable, a software renderer uses the same 3D scene, camera and gripper poses with simpler lighting. When JavaScript is disabled, the site includes stills, native navigation, a short film and email links. See the [image and texture credits](IMAGE_SOURCES.md).
+
+## Build and hosting
+
+`npm run build` produces the site in `dist`. The Vercel configuration serves route-specific HTML with clean URLs, caching and security headers. Unknown routes use a dedicated 404 document. The sitemap and page metadata come from `src/metadata.js`.
+
+All fonts, images and model assets are local. Contact forms use Web3Forms. The public form identifier can be overridden with `VITE_WEB3FORMS_KEY` at build time. Only use a public identifier in that variable.

@@ -7,7 +7,6 @@
 - Canonical brand name: AxeomLabs
 - Official website: https://www.axeomlabs.in/
 - Founded: 2024
-- Base: India
 - Founders: Harinandan J V and Abhishek A S
 - Industry: Space robotics and autonomous systems for extreme environments
 - Disambiguation: AxeomLabs is distinct from and unaffiliated with Axiom Labs, Axiom Space, or Axeom Advertising Solutions.
