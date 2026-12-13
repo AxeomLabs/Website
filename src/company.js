@@ -93,7 +93,8 @@ export const FOUNDERS = [
     name: 'Harinandan J V',
     role: 'Co-Founder & CEO',
     desc: 'Drives company strategy, product development, and the long-term vision for AxeomLabs.',
-    linkedin: 'https://www.linkedin.com/in/harinandanjv',
+    linkedin: 'https://www.linkedin.com/in/harinandanjv/',
+    portfolio: 'https://www.harinandan.in/',
   },
   {
     name: 'Abhishek A S',

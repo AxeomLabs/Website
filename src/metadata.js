@@ -23,7 +23,7 @@ export const pages = {
   ],
   '/founders': [
     'AxeomLabs Founders | Harinandan J V & Abhishek A S',
-    'Meet the founders of AxeomLabs and learn why they started developing robotics for hazardous work on Earth and future missions beyond it.',
+    'Harinandan J V, CEO, and Abhishek A S, CTO, co-founded AxeomLabs to develop robots for hazardous work on Earth and future space missions.',
     'Founders',
     'AboutPage',
   ],
@@ -74,7 +74,9 @@ const organization = {
     '@type': 'Person',
     name: person.name,
     jobTitle: person.role,
-    sameAs: person.linkedin,
+    ...(person.portfolio && { '@id': person.portfolio + '#person', url: person.portfolio }),
+    worksFor: { '@id': orgId },
+    sameAs: [person.linkedin],
   })),
   knowsAbout: [
     'Space robotics',

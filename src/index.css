@@ -156,6 +156,7 @@ header.scrolled, header.menu-open { background: #07090cf2; backdrop-filter: blur
 .people, .research-grid { margin-top: 45px; row-gap: 54px; align-items: start }
 .people article, .research-grid article { padding-top: 30px }
 .people h3 { font-size: clamp(30px, 3vw, 60px) }
+.people .inline + .inline { margin-inline-start: 22px }
 article .mono + h3 { margin-top: 22px }
 .applications article { margin-top: 60px; scroll-margin-top: 35px }
 .applications article:nth-of-type(even) .crop { order: 1 }

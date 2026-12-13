@@ -31,6 +31,11 @@ for (const path of paths.concat('/404')) {
   assert(!html.includes('noindex'))
   const graph = JSON.parse(html.match(/type="application\/ld\+json">([^<]+)<\/script>/)[1])['@graph']
   assert(graph.some((item) => item.url === url && item['@id'] === url + '#page'))
+  const lab = graph.find((item) => item['@id'] === origin + '/#organization')
+  const founder = lab.founder.find((person) => person.name === 'Harinandan J V')
+  assert.equal(founder['@id'], 'https://www.harinandan.in/#person')
+  assert.equal(founder.worksFor['@id'], lab['@id'])
+  if (path === '/founders') assert(html.includes('href="' + founder.url + '"'))
   const title = html.match(/<title[^>]*>(.+?)<\/title>/)[1],
     desc = html.match(/name="description" content="(.+?)"/)[1]
   titles.add(title)

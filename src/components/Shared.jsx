@@ -61,6 +61,17 @@ export function People() {
           >
             LinkedIn <Arrow direction="diagonal" />
           </a>
+          {person.portfolio && (
+            <a
+              className="inline"
+              href={person.portfolio}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={person.name + ' portfolio'}
+            >
+              Portfolio <Arrow direction="diagonal" />
+            </a>
+          )}
         </article>
       ))}
     </div>
