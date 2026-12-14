@@ -14,8 +14,8 @@ export default function Founders() {
           </>
         }
       >
-        Harinandan J V and Abhishek A S founded AxeomLabs in 2024 to build robots for hazardous work on Earth
-        and future missions to the Moon and Mars.
+        Harinandan J V and Abhishek A S founded AxeomLabs in 2024. We’re working on the communications
+        and computing infrastructure that future missions will need in space.
       </PageHero>
       <section className="wrap band">
         <h2 className="label mono">Leadership</h2>
@@ -25,13 +25,13 @@ export default function Founders() {
         <div className="wrap split">
           <Label>Our story</Label>
           <div>
-            <blockquote className="statement">
-              “We want robots to prepare the places where people will one day live, work, and do research.”
-            </blockquote>
+            <p className="statement">
+              We want people to travel between planets. There’s a lot we need to build before they get there.
+            </p>
             <p>
-              At AxeomLabs, we’re starting with infrastructure maintenance, material handling and autonomous
-              construction in remote environments on Earth. Our long-term mission is to help prepare and
-              maintain outposts for lunar and Martian exploration.
+              Think about the first crew on Mars. They’ll need a way to reach home, look up information
+              and find out what’s working at their base. That’s why we’re starting with the network.
+              We want robots to use it to set up and check equipment before anyone arrives.
             </p>
           </div>
         </div>

@@ -13,18 +13,18 @@ export default function Research() {
         photo="moon-surface"
         title={
           <>
-            Building for
+            When the
             <br />
-            the frontier.
+            link drops.
           </>
         }
       >
-        Our research starts with engineering problems on Earth. How can robots inspect infrastructure, move
-        materials and build structures when people can’t be at the worksite?
+        A rover loses contact with Earth halfway through a job. What can it finish on its own?
+        When should it ask a nearby server for help, and when should it wait for the mission team?
       </PageHero>
       <section className="wrap band">
         <Label>Applied research</Label>
-        <h2>Technology roadmap.</h2>
+        <h2>What we’re trying to find out.</h2>
         <div className="research-grid">
           {techResearch.map((item) => (
             <article key={item.num}>
@@ -38,10 +38,10 @@ export default function Research() {
       <section className="muted band">
         <div className="wrap split">
           <div>
-            <Label>Research areas</Label>
-            <h2>Our focus.</h2>
-            <div className="filters" role="group" aria-label="Filter areas">
-              {['Applications', 'Development'].map((name, i) => (
+            <Label>Test scenarios</Label>
+            <h2>What could go wrong?</h2>
+            <div className="filters" role="group" aria-label="Filter test scenarios">
+              {['Networks', 'Robots'].map((name, i) => (
                 <button key={name} aria-pressed={group === i} onClick={() => setGroup(i)}>
                   {name}
                 </button>
@@ -60,22 +60,23 @@ export default function Research() {
       <section className="wrap band pair">
         <div className="double">
           <img
-            src="/assets/space/industrial-robot-arm.jpg"
-            alt="Industrial robotic arm on a manufacturing line"
+            src="/assets/space/planetary-rover-test.jpg"
+            alt="Rover prototype at a test facility"
             loading="lazy"
           />
           <img
-            src="/assets/space/robot-control-board.jpg"
-            alt="Microchip and components on a control board"
+            src="/assets/space/outpost-analog.jpg"
+            alt="Research station in a desert landscape"
             loading="lazy"
           />
         </div>
         <div>
-          <Label>Our approach</Label>
-          <h2>Testing for extreme conditions.</h2>
+          <Label>Looking ahead</Label>
+          <h2>Beyond Mars.</h2>
           <p>
-            Our roadmap includes integrating prototypes and validating their performance in simulated extreme
-            environments before pursuing flight qualification and mission partnerships.
+            We want to help people travel between planets and, one day, between stars. The farther a
+            crew gets from Earth, the longer it takes to hear back. We’re starting by asking what crews
+            would need to plan a route, fix equipment and make decisions on their own.
           </p>
           <Link to="/systems" className="inline">
             Explore mission systems <Arrow />

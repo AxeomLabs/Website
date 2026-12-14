@@ -1,7 +1,7 @@
 {
   "name": "AxeomLabs",
   "short_name": "AxeomLabs",
-  "description": "Space robotics and autonomous systems for extreme environments.",
+  "description": "Communication relays and local data centers for missions on the Moon and Mars.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0a0a0a",

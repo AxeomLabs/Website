@@ -5,17 +5,27 @@ import { domains, engineeringPhases } from '../company'
 export default function Systems() {
   return (
     <>
-      <PageHero model="arm" title="Robotic systems." label="Systems engineering" photo="robotic-arm-lab">
-        A robot working far from its operator needs to sense its surroundings, make decisions and act
-        reliably. We develop the hardware and software that bring those capabilities together.
+      <PageHero
+        model="moon"
+        title="A network for space."
+        label="Communications and computing"
+        photo="outpost-analog"
+      >
+        A signal from Earth takes minutes to reach Mars. We’re designing a network of relays and local
+        data centers so crews and robots can keep working while messages travel between planets.
       </PageHero>
-      <section className="wrap band pair">
+      <section className="wrap band pair" id="data-centers">
         <div>
-          <Label>Embedded computing</Label>
-          <h2>Robotics control systems.</h2>
+          <Label>Internet access</Label>
+          <h2>Wikipedia on Mars.</h2>
           <p>
-            We integrate sensors, controls and embedded computers into robotic platforms for precision work in
-            remote and extreme environments.
+            Imagine finding a rock on Mars and looking it up on Wikipedia. If a nearby server had a copy
+            of the article, you could read it right away. The server would download updates whenever it
+            could reach Earth.
+          </p>
+          <p>
+            We want crews to use the same websites they use at home. If a page isn’t stored locally,
+            the request still has to reach Earth and the page has to come back.
           </p>
           <Link to="/contact" className="inline">
             Get in touch <Arrow direction="diagonal" />
@@ -29,28 +39,27 @@ export default function Systems() {
           />
         </div>
       </section>
-      <section className="muted band">
+      <section className="muted band" id="relays">
         <div className="wrap split">
           <div>
-            <Label>Engineering domains</Label>
-            <h2>System integration.</h2>
+            <Label>Network design</Label>
+            <h2>How it would work.</h2>
           </div>
           <DetailList items={domains} />
         </div>
       </section>
       <section className="wrap band" id="roadmap">
-        <Label>Development roadmap</Label>
-        <h2>Autonomous construction.</h2>
+        <Label>Mission example</Label>
+        <h2>A rover’s day on Mars.</h2>
         <p>
-          Our long-term goal is to develop robots that can build and maintain infrastructure for lunar and
-          Martian exploration. The roadmap starts with robotic platforms and runs through testing, flight
-          qualification and mission partnerships.
+          While a rover photographs the rim of a crater, the team on Earth sends the next batch of tasks.
+          A server on Mars could sort them by priority and have the next job ready when the rover finishes.
         </p>
         <div className="phases">
           <div className="mono">
-            <span>Phase</span>
-            <span>Focus</span>
-            <span>Objective</span>
+            <span>Step</span>
+            <span>Who’s involved</span>
+            <span>What happens</span>
           </div>
           {engineeringPhases.map((row) => (
             <div key={row.env}>

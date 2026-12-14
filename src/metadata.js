@@ -3,33 +3,33 @@ import { FOUNDERS } from './company.js'
 export const origin = 'https://www.axeomlabs.in'
 export const pages = {
   '/': [
-    'AxeomLabs | Space Robotics & Autonomous Systems',
-    'AxeomLabs develops robots for inspection, material handling and construction in hazardous environments on Earth, with a long-term goal of lunar and Martian outposts.',
+    'AxeomLabs | Space Infrastructure, Communications & Computing',
+    'AxeomLabs is designing communication relays and local data centers so crews and robots on the Moon and Mars can work between updates from Earth.',
   ],
   '/robotics': [
-    'Remote Inspection & Material Handling Robots | AxeomLabs',
-    'Explore how AxeomLabs is developing robots to inspect infrastructure, carry equipment and move materials while operators stay at a safe distance.',
+    'Future Robotics on the Moon and Mars | AxeomLabs',
+    'See how robots could use a local network to build bases, repair equipment, recover rovers and collect samples for return to Earth.',
     'Robotics',
   ],
   '/research': [
-    'Space Robotics Research & Development | AxeomLabs',
-    'Explore our research into robotic autonomy, remote operations and construction for extreme environments on Earth, the Moon and Mars.',
+    'Space Infrastructure Research | AxeomLabs',
+    'Explore how space missions could share relays, keep local data up to date and coordinate robots when a link to Earth drops.',
     'Research',
   ],
   '/systems': [
-    'Autonomous Robotics & Control Systems | AxeomLabs',
-    'See how AxeomLabs combines sensors, embedded computers and control systems for precision work and autonomous construction in remote environments.',
+    'Space Communications & Local Data Centers | AxeomLabs',
+    'See how orbital relays and a local server on Mars could give crews access to web pages and schedule work for a rover.',
     'Systems',
   ],
   '/founders': [
     'AxeomLabs Founders | Harinandan J V & Abhishek A S',
-    'Harinandan J V, CEO, and Abhishek A S, CTO, co-founded AxeomLabs to develop robots for hazardous work on Earth and future space missions.',
+    'Meet Harinandan J V, CEO, and Abhishek A S, CTO, and learn why the founders of AxeomLabs are starting with communications and computing in space.',
     'Founders',
     'AboutPage',
   ],
   '/contact': [
-    'Contact AxeomLabs | Robotics Projects & Partnerships',
-    'Contact the AxeomLabs team about robotics projects, engineering collaborations and research partnerships for remote and hazardous environments.',
+    'Contact AxeomLabs | Space Missions & Research',
+    'Talk to the AxeomLabs team about space communications, local computing, robotics or a mission you’re planning.',
     'Contact',
     'ContactPage',
   ],
@@ -40,7 +40,7 @@ export const pages = {
   ],
   '/terms-of-service': [
     'Terms of Service | AxeomLabs',
-    'Read the terms for using the AxeomLabs website, contacting the team and accessing our robotics research and engineering materials.',
+    'Read the terms for using the AxeomLabs website, contacting the team and accessing our space infrastructure research and engineering materials.',
     'Terms of Service',
   ],
   '/cookie-policy': [
@@ -79,11 +79,12 @@ const organization = {
     sameAs: [person.linkedin],
   })),
   knowsAbout: [
+    'Space communications',
+    'Interplanetary relay networks',
+    'Local data centers for space missions',
+    'Mission scheduling',
     'Space robotics',
-    'Remote inspection',
     'Autonomous construction',
-    'Material handling',
-    'Robotic control systems',
   ],
 }
 const website = {
@@ -155,7 +156,7 @@ export function headMarkup(path) {
       'og:image': image,
       'og:image:width': '1440',
       'og:image:height': '900',
-      'og:image:alt': 'AxeomLabs space robotics and autonomy, with the Moon in orbit',
+      'og:image:alt': 'AxeomLabs, Infrastructure for space, alongside a view of the Moon',
       'twitter:card': 'summary_large_image',
       'twitter:title': title,
       'twitter:description': description,

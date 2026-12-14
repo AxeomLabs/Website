@@ -15,9 +15,17 @@ assert.match(
   /Allow: \/\s+Sitemap: https:\/\/www\.axeomlabs\.in\/sitemap\.xml/,
 )
 const docs = new Map()
+const oldPositioning = /hazardous|remote industrial|extreme environments|space robotics (?:&(?:amp;)?|and) autonomy/i
+for (const file of ['llms.txt', 'site.webmanifest']) {
+  const summary = await readFile('dist/' + file, 'utf8')
+  assert.doesNotMatch(summary, oldPositioning)
+  assert.match(summary, /relays/i)
+  assert.match(summary, /data centers/i)
+}
 for (const path of paths.concat('/404')) {
   const html = await readFile('dist/' + (path === '/' ? 'index' : path.slice(1)) + '.html', 'utf8')
   docs.set(path, html)
+  assert.doesNotMatch(html, oldPositioning, path + ' outdated mission')
   assert.equal((html.match(/<h1\b/g) || []).length, 1, path + ' heading')
   assert.doesNotMatch(html, /Local prototype|Preview message|—|\bIndia(n)?\b|&mdash;/i)
   if (path === '/404') {
@@ -43,6 +51,9 @@ for (const path of paths.concat('/404')) {
 }
 assert.equal(titles.size, paths.length)
 assert.equal(descriptions.size, paths.length)
+assert.match(docs.get('/'), /communication relays and local data centers/i)
+assert.match(docs.get('/systems'), /Wikipedia on Mars/)
+assert.match(docs.get('/robotics'), /sample return/i)
 for (const [path, html] of docs) {
   for (const [, url] of html.matchAll(/(?:src|href)="(\/[^"]*|#[^"]*)"/g)) {
     const [route, anchor] = url.split('#')

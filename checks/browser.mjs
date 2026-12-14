@@ -86,7 +86,7 @@ try {
             await p.waitForSelector('canvas[data-renderer=software]')
           }
           await p.locator('#nav a[href="/research"]').click()
-          await p.waitForFunction(() => document.title.startsWith('Space Robotics Research'))
+          await p.waitForFunction((title) => document.title === title, pages['/research'][0])
           assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'), origin + '/research')
           assert.equal(
             JSON.parse(await p.locator('script[type="application/ld+json"]').textContent())['@graph'][2].url,

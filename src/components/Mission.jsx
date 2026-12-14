@@ -7,8 +7,8 @@ import { Arrow, Label } from './Shared'
 const steps = [
   ['hero', 'Overview'],
   ['the-lab', 'Our mission'],
-  ['field', 'On Earth'],
-  ['precision', 'In detail'],
+  ['field', 'Local mission planning'],
+  ['precision', 'Robotic repairs'],
 ]
 function useMission(sectionRef, canvasRef, setReady, apiRef) {
   useEffect(() => {
@@ -121,15 +121,14 @@ export default function Mission() {
         <section className="chapter intro" data-shot="hero">
           <div className="wrap">
             <div className="hero-text">
-              <Label>Space robotics &amp; autonomy</Label>
+              <Label>Communications &amp; computing</Label>
               <h1>
-                Robotics for the
+                Infrastructure
                 <br />
-                next frontier<span>.</span>
+                for space<span>.</span>
               </h1>
               <p>
-                We build robots for hazardous work on Earth, with a long-term goal of preparing outposts on
-                the Moon and Mars.
+                We’re starting with communication relays and local data centers for missions on the Moon and Mars.
               </p>
               <div className="actions">
                 <a className="btn" href="#the-lab">
@@ -149,13 +148,13 @@ export default function Mission() {
           <div className="wrap">
             <div className="narrative">
               <Label>Our mission</Label>
-              <h2>Who builds the first outpost?</h2>
+              <h2>A server on Mars.</h2>
               <p>
-                Before a crew arrives, someone has to move supplies, assemble structures and check that
-                everything works. We founded AxeomLabs in 2024 to put robots to work ahead of the crew.
+                A message from Earth can take over 20 minutes to reach Mars. We want a rover to get its next
+                task from a server nearby, even when Earth is out of reach.
               </p>
               <a href="#field" className="inline">
-                Where we begin <Arrow direction="down" />
+                How it would work <Arrow direction="down" />
               </a>
             </div>
           </div>
@@ -163,14 +162,14 @@ export default function Mission() {
         <section className="chapter machine" data-shot="field">
           <div className="wrap">
             <div className="narrative">
-              <Label>Our starting point</Label>
-              <h2>First, the hard jobs here on Earth.</h2>
+              <Label>Local mission planning</Label>
+              <h2>The next job is ready.</h2>
               <p>
-                At a remote industrial site, even a routine repair can put someone in danger. We’re developing
-                robots to inspect equipment and move heavy parts while the operator stays at a safe distance.
+                Say a rover is inspecting an antenna. As it sends photos back to Earth, the server on Mars
+                sorts the next batch of tasks by priority.
               </p>
               <a className="inline" href="#precision">
-                Move closer <Arrow direction="down" />
+                A closer look <Arrow direction="down" />
               </a>
               {ready && <small className="mono">Robotic arm concept</small>}
             </div>
@@ -179,11 +178,11 @@ export default function Mission() {
         <section className="chapter machine" data-shot="precision">
           <div className="wrap">
             <div className="narrative">
-              <Label>Inside the task</Label>
-              <h2>What does it take to grip a part?</h2>
+              <Label>Future robotics</Label>
+              <h2>Fixing a loose cable.</h2>
               <p>
-                The robot has to find the part, align its fingers and apply just enough force to hold it. Each
-                move depends on the sensors, controls and mechanics working together.
+                If the photos show a loose cable, the team could approve a repair. A robot on site would
+                use its own sensors to guide the connector back into place.
               </p>
               <div className="actions">
                 {ready && (

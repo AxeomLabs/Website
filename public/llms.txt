@@ -8,33 +8,28 @@
 - Official website: https://www.axeomlabs.in/
 - Founded: 2024
 - Founders: Harinandan J V and Abhishek A S
-- Industry: Space robotics and autonomous systems for extreme environments
+- Industry: Space infrastructure, communications and computing
 - Disambiguation: AxeomLabs is distinct from and unaffiliated with Axiom Labs, Axiom Space, or Axeom Advertising Solutions.
 
 ## Mission
 
-AxeomLabs is developing task-capable robotic systems for work in hazardous and remote environments. The long-term vision is for robots to help prepare and maintain places where people may one day live, work, and do research.
+AxeomLabs is working on infrastructure for space, starting with communication relays and local data centers for missions on the Moon and Mars. The systems described on this site are research and design concepts.
 
-## Applications
+## How the proposed network would work
 
-- Infrastructure maintenance: Inspecting and repairing essential systems in harsh environments.
-- Material handling: Transporting and positioning heavy resources safely.
-- Autonomous construction: Building physical structures without people present at the worksite.
-- Near term: Robotic systems for hazardous and remote industrial operations on Earth.
-- Long term: Preparing and maintaining outposts for lunar and Martian exploration.
+- Orbital relays would carry data between Earth, spacecraft and sites on the surface of other worlds.
+- Local servers could store maps, manuals and copies of web pages such as Wikipedia articles. Updates and new requests would still take time to travel between planets.
+- A mission team could send batches of approved tasks to a server on Mars. The server would schedule the work and send results back while a rover moves on to its next task.
+- Companies and space agencies could share the network across missions.
 
-## Development Roadmap
+## Long-term plans
 
-1. Research and development: Establish the technical foundation and system architecture.
-2. Core development: Develop robotic platforms and autonomous capabilities.
-3. Prototype and integration: Build and demonstrate functional robotic systems.
-4. Testing and validation: Validate performance in simulated extreme environments.
-5. Space deployment: Pursue flight qualification and mission partnerships.
+Robots could use the network to assemble and maintain infrastructure before crews arrive, recover stranded equipment and collect samples for return to Earth. AxeomLabs ultimately wants to help people travel between planets and, one day, between stars.
 
 ## Founding Team
 
 - Harinandan J V, Co-Founder and CEO: Drives company strategy, product development, and the long-term vision. LinkedIn: https://www.linkedin.com/in/harinandanjv
-- Abhishek A S, Co-Founder and CTO: Leads technical strategy, engineering development, and the company's technological direction. LinkedIn: https://www.linkedin.com/in/abhishek-a-s
+- Abhishek A S, Co-Founder and CTO: Leads engineering and systems design. LinkedIn: https://www.linkedin.com/in/abhishek-a-s
 
 ## Official Links
 
@@ -47,8 +42,8 @@ AxeomLabs is developing task-capable robotic systems for work in hazardous and r
 ## Sitemap
 
 - Home: https://www.axeomlabs.in/
-- Robotics: https://www.axeomlabs.in/robotics
 - Systems: https://www.axeomlabs.in/systems
 - Research: https://www.axeomlabs.in/research
+- Robotics: https://www.axeomlabs.in/robotics
 - Founders: https://www.axeomlabs.in/founders
 - Contact: https://www.axeomlabs.in/contact

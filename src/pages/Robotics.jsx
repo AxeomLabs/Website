@@ -1,30 +1,30 @@
 import { Link } from 'react-router-dom'
 import { Arrow, DetailList, Label, PageHero } from '../components/Shared'
-import { FEATURED_WORK, roboticsSystems } from '../company'
+import { roboticsProjects, roboticsSystems } from '../company'
 
 export default function Robotics() {
   return (
     <>
       <PageHero
         model="arm"
-        label="Robotics"
+        label="Future robotics"
         photo="planetary-rover-test"
         action
         title={
           <>
-            Robotics for
+            Robots ahead
             <br />
-            extreme places.
+            of the crew.
           </>
         }
       >
-        We develop robots for harsh and remote environments. Our work starts on Earth, with a long-term focus
-        on lunar and Martian outposts.
+        Once the network is in place, we want robots to use it to build and maintain bases on the Moon
+        and Mars. A server at each site could coordinate the work between updates from Earth.
       </PageHero>
       <section className="wrap band applications">
-        <Label>Applied robotics</Label>
-        {FEATURED_WORK.slice(0, 2).map((item, i) => (
-          <article key={item.id} className="pair" id={i ? 'handling' : 'infrastructure'}>
+        <Label>Work on the surface</Label>
+        {roboticsProjects.map((item) => (
+          <article key={item.id} className="pair" id={item.id}>
             <div className="crop">
               <img src={item.img} alt={item.alt} loading="lazy" />
             </div>
@@ -33,7 +33,7 @@ export default function Robotics() {
               <h2>{item.name}</h2>
               <p>{item.desc}</p>
               <Link to="/contact" className="inline">
-                Enquire <Arrow direction="diagonal" />
+                Talk to us <Arrow direction="diagonal" />
               </Link>
             </div>
           </article>
@@ -42,8 +42,8 @@ export default function Robotics() {
       <section className="muted band">
         <div className="wrap split">
           <div>
-            <Label>Mission</Label>
-            <h2>Where we’re headed.</h2>
+            <Label>Sample return</Label>
+            <h2>Bringing samples home.</h2>
             <Link className="inline" to="/research">
               Our research <Arrow />
             </Link>

@@ -5,7 +5,7 @@ const SITE = 'axeomlabs.in'
 
 function TermsOfService() {
   return (
-    <LegalPage title="Terms of Service">
+    <LegalPage title="Terms of Service" updated="14 December 2026">
       <h2>1. Acceptance of Terms</h2>
       <p>
         By accessing and using {SITE} (the "Site"), you accept and agree to be bound by these Terms of
@@ -14,9 +14,8 @@ function TermsOfService() {
 
       <h2>2. About {COMPANY}</h2>
       <p>
-        {COMPANY} develops task-capable robotic systems for infrastructure maintenance, material handling, and
-        autonomous construction in extreme environments. The Site is an informational and contact platform for
-        our products and services.
+        {COMPANY} works on communications and computing infrastructure for space missions. The Site
+        describes our research and future plans and gives visitors a way to contact us.
       </p>
 
       <h2>3. Use of the Site</h2>

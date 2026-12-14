@@ -74,14 +74,14 @@ function Gallery() {
       <div className="wrap hero-inner">
         <div className="gallery-text">
           <Label>The long view</Label>
-          <h2>What comes after Earth?</h2>
+          <h2>Before the first crew arrives.</h2>
           <p>
-            Our long-term goal is to send robots ahead of crews to build and maintain lunar and Martian
-            outposts. Getting there will take testing in extreme conditions, flight qualification and mission
-            partners.
+            We want to send robots ahead to set up antennas, connect power and check that a base is ready.
+            Eventually, those robots could also recover stranded equipment and collect samples for the trip
+            back to Earth.
           </p>
-          <Link to="/research" className="inline">
-            Explore our research <Arrow />
+          <Link to="/robotics" className="inline">
+            Explore robotics <Arrow />
           </Link>
         </div>
         <div className="photo-links">
@@ -135,8 +135,8 @@ function Capabilities() {
   return (
     <section id="capabilities" className="wrap band split">
       <div>
-        <Label>Capabilities</Label>
-        <h2>What the robot needs.</h2>
+        <Label>Research</Label>
+        <h2>What happens when plans change?</h2>
       </div>
       <div>
         {CAPABILITIES.map((item, i) => (
@@ -148,7 +148,7 @@ function Capabilities() {
                 onClick={() => setActive(active === i ? -1 : i)}
               >
                 <span className="mono">{item.num}</span>
-                <span>{item.title.toLowerCase()}</span>
+                <span>{item.title}</span>
                 <span aria-hidden="true">{i === active ? '−' : '+'}</span>
               </button>
             </h3>
@@ -172,11 +172,11 @@ export default function App() {
       <Mission />
       <section id="selected-work" className="band">
         <div className="wrap">
-          <Label>Applications</Label>
-          <h2>Three jobs for a remote crew.</h2>
+          <Label>Our work</Label>
+          <h2>How the network fits together.</h2>
           <div className="projects">
             {FEATURED_WORK.map((item, i) => (
-              <Link key={item.id} to={item.path + ['#infrastructure', '#handling', '#roadmap'][i]}>
+              <Link key={item.path} to={item.path}>
                 <div className="crop">
                   <img
                     src={item.img}
@@ -198,7 +198,7 @@ export default function App() {
                   0{i + 1} &nbsp; / &nbsp; {item.status}
                 </div>
                 <h3>
-                  {item.code.toLowerCase()}
+                  {item.code}
                   <Arrow direction="diagonal" size={26} />
                 </h3>
                 <p>{item.desc}</p>
@@ -210,14 +210,14 @@ export default function App() {
       <section id="the-stack" className="band muted">
         <div className="wrap split">
           <div>
-            <Label>Development roadmap</Label>
-            <h2>From lab to field.</h2>
+            <Label>Our plan</Label>
+            <h2>One network for many missions.</h2>
             <p>
-              We start with individual mechanisms, bring them together in a prototype, then test how they
-              perform in simulated extreme environments.
+              A team sending a rover to Mars shouldn’t have to send an entire communications network with it.
+              We want each new mission to be able to use what’s already there.
             </p>
             <Link to="/systems" className="inline">
-              Systems engineering <Arrow />
+              Explore the systems <Arrow />
             </Link>
           </div>
           <DetailList items={STACK_STEPS} />

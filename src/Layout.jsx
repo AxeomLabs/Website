@@ -5,9 +5,9 @@ import { Arrow } from './components/Shared'
 
 const navigation = [
   ['/', 'Overview'],
-  ['/robotics', 'Robotics'],
-  ['/research', 'Research'],
   ['/systems', 'Systems'],
+  ['/research', 'Research'],
+  ['/robotics', 'Robotics'],
   ['/founders', 'Founders'],
 ]
 
@@ -99,7 +99,7 @@ function Footer({ contact }) {
           <div>
             <Brand />
             <p>
-              Robotics for extreme environments.
+              Infrastructure for space.
               <br />
               Est. 2024.
             </p>

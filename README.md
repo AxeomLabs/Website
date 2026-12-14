@@ -1,6 +1,6 @@
 # AxeomLabs
 
-The [AxeomLabs website](https://www.axeomlabs.in/) presents the company's work on space robotics, remote inspection, material handling and autonomous construction.
+The [AxeomLabs website](https://www.axeomlabs.in/) introduces the company's plans for communication relays and local data centers in space. It explains how future crews and robots could share that infrastructure on the Moon and Mars.
 
 ## Development
 

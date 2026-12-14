@@ -54,9 +54,9 @@ export function Enquiry({ home = false }) {
           <Heading>
             {home ? (
               <>
-                Have a hard
+                Planning
                 <br />
-                problem?
+                a mission?
               </>
             ) : (
               'Get in touch.'
@@ -64,8 +64,8 @@ export function Enquiry({ home = false }) {
           </Heading>
           <p>
             {home
-              ? 'Tell us what you’re trying to build.'
-              : 'Have a project in mind, want to collaborate, or just want to say hello? We’d love to hear from you.'}{' '}
+              ? 'Tell us where you’re headed and what your team needs to stay connected.'
+              : 'Tell us about your mission, ask about our research or suggest a project we could work on together.'}{' '}
             We respond within 24 to 48 hours.
           </p>
           <a className="inline" href={'mailto:' + email}>

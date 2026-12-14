@@ -85,7 +85,7 @@ export function DetailList({ items }) {
         <div key={item.label}>
           <dt>
             <span className="mono">{item.num || String(i + 1).padStart(2, '0')}</span>
-            <span>{item.label.toLowerCase()}</span>
+            <span>{item.label}</span>
           </dt>
           <dd>
             {item.desc}
