@@ -37,7 +37,7 @@ export const FOUNDERS = [
     name: 'Abhishek A S',
     role: 'Co-Founder & CTO',
     desc: 'Leads systems design and engineering.',
-    linkedin: 'https://www.linkedin.com/in/abhishek-a-s',
+    linkedin: 'https://www.linkedin.com/in/abhishekas7/',
   },
 ]
 

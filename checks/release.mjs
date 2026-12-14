@@ -15,6 +15,9 @@ assert.match(
   /Allow: \/\s+Sitemap: https:\/\/www\.axeomlabs\.in\/sitemap\.xml/,
 )
 const docs = new Map()
+const abhishekLinkedIn = 'https://www.linkedin.com/in/abhishekas7/'
+const companySummary = await readFile('dist/llms.txt', 'utf8')
+assert(companySummary.split('\n').some((line) => line.includes('Abhishek A S,') && line.includes(abhishekLinkedIn)))
 const oldPositioning = /hazardous|remote industrial|extreme environments|space robotics (?:&(?:amp;)?|and) autonomy/i
 for (const file of ['llms.txt', 'site.webmanifest']) {
   const summary = await readFile('dist/' + file, 'utf8')
@@ -43,7 +46,12 @@ for (const path of paths.concat('/404')) {
   const founder = lab.founder.find((person) => person.name === 'Harinandan J V')
   assert.equal(founder['@id'], 'https://www.harinandan.in/#person')
   assert.equal(founder.worksFor['@id'], lab['@id'])
-  if (path === '/founders') assert(html.includes('href="' + founder.url + '"'))
+  const cto = lab.founder.find((person) => person.name === 'Abhishek A S')
+  assert.deepEqual(cto.sameAs, [abhishekLinkedIn])
+  if (path === '/founders') {
+    assert(html.includes('href="' + founder.url + '"'))
+    assert(html.includes('href="' + abhishekLinkedIn + '"'))
+  }
   const title = html.match(/<title[^>]*>(.+?)<\/title>/)[1],
     desc = html.match(/name="description" content="(.+?)"/)[1]
   titles.add(title)
