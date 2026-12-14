@@ -1,40 +1,31 @@
 import { Link } from 'react-router-dom'
 import { Arrow, DetailList, Label, PageHero } from '../components/Shared'
-import { roboticsProjects, roboticsSystems } from '../company'
+import { roboticsProjects, sampleReturn } from '../company'
 
 export default function Robotics() {
   return (
     <>
       <PageHero
         model="arm"
-        label="Future robotics"
+        label="Future applications"
         photo="planetary-rover-test"
         action
-        title={
-          <>
-            Robots ahead
-            <br />
-            of the crew.
-          </>
-        }
+        title="Planetary robotics"
       >
-        Once the network is in place, we want robots to use it to build and maintain bases on the Moon
-        and Mars. A server at each site could coordinate the work between updates from Earth.
+        Our long-term plan is to use local computing and communications to coordinate robots that
+        build and maintain infrastructure on the Moon and Mars.
       </PageHero>
       <section className="wrap band applications">
-        <Label>Work on the surface</Label>
+        <Label>Surface operations</Label>
         {roboticsProjects.map((item) => (
           <article key={item.id} className="pair" id={item.id}>
             <div className="crop">
               <img src={item.img} alt={item.alt} loading="lazy" />
             </div>
             <div>
-              <div className="mono">{item.tags.join(' / ')}</div>
+              <div className="mono">{item.area}</div>
               <h2>{item.name}</h2>
               <p>{item.desc}</p>
-              <Link to="/contact" className="inline">
-                Talk to us <Arrow direction="diagonal" />
-              </Link>
             </div>
           </article>
         ))}
@@ -42,13 +33,17 @@ export default function Robotics() {
       <section className="muted band">
         <div className="wrap split">
           <div>
-            <Label>Sample return</Label>
-            <h2>Bringing samples home.</h2>
+            <Label>Mission concept</Label>
+            <h2>Sample return</h2>
+            <p>
+              A shared inventory could help one mission retrieve samples that an earlier expedition
+              collected for return to Earth.
+            </p>
             <Link className="inline" to="/research">
-              Our research <Arrow />
+              Explore our research <Arrow />
             </Link>
           </div>
-          <DetailList items={roboticsSystems} />
+          <DetailList items={sampleReturn} />
         </div>
       </section>
     </>

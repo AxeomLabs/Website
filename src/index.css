@@ -139,21 +139,16 @@ header.scrolled, header.menu-open { background: #07090cf2; backdrop-filter: blur
 .projects .mono { margin: 26px 0 14px }
 .projects h3 { font-size: clamp(21px, 1.78vw, 39px); display: flex; align-items: center; justify-content: space-between; gap: 14px }
 .projects p { font-size: clamp(15px, 1.13vw, 21px) }
-.rows > div, .skill, .trio > div, .people article, .phases > div, .research-grid article { border-top: 1px solid var(--line) }
+.rows > div, .trio > div, .people article, .phases > div, .research-grid article { border-top: 1px solid var(--line) }
 .rows > div { display: grid; grid-template-columns: 48% 1fr; gap: 5%; padding: 28px 0 }
-.rows > div:last-child, .skill:last-child, .phases > div:last-child { border-bottom: 1px solid var(--line) }
-.rows dt, .skill button { display: flex; gap: 24px; font-size: clamp(20px, 1.55vw, 30px); font-weight: 500; line-height: 1.2; letter-spacing: -.03em }
+.rows > div:last-child, .phases > div:last-child { border-bottom: 1px solid var(--line) }
+.rows dt { display: flex; gap: 24px; font-size: clamp(20px, 1.55vw, 30px); font-weight: 500; line-height: 1.2; letter-spacing: -.03em }
 .rows dt .mono { margin-top: 5px }
-.rows dd .mono, .skill p + .mono { margin-top: 16px }
-.skill button { width: 100%; align-items: center; text-align: left; padding-block: 26px; font-size: clamp(24px, 2vw, 40px) }
-.skill button span:last-child { color: var(--blue); margin-left: auto; font-weight: 300 }
-.skill > div { padding: 0 5% 24px 40px }
-.skill .inline { margin-top: 18px }
+.rows dd .mono { margin-top: 16px }
 .horizon { background: linear-gradient(90deg, #03070be6, #03070b99), linear-gradient(0deg,#03070bcc, transparent), url('/assets/space/outpost-analog.jpg') center 50% / cover }
 .trio > div { padding-top: 24px; border-color: #fff6 }
 .trio .mono { margin-bottom: 20px }
 .trio p { color: #eef1f7; margin-bottom: 9px }
-.section-title { display: flex; justify-content: space-between; align-items: center }
 .people, .research-grid { margin-top: 45px; row-gap: 54px; align-items: start }
 .people article, .research-grid article { padding-top: 30px }
 .people h3 { font-size: clamp(30px, 3vw, 60px) }
@@ -319,8 +314,7 @@ dialog p { font-size: 16px }
   .rows > div, .phases > div { grid-template-columns: 1fr; gap: 10px; padding-block: 22px }
   .phases > .mono { display: none }
   .rows dd { margin-left: 36px }
-  .skill button, .rows dt { gap: 20px; font-size: 21px }
-  .skill > div { padding-left: 35px }
+  .rows dt { gap: 20px; font-size: 21px }
   .enquiry .inline { font-size: 19px }
   .enquiry form { grid-template-columns: 1fr }
   .footer-nav { grid-template-columns: 1fr 1fr; gap: 32px 16px; padding-block: 46px }

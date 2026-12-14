@@ -92,14 +92,14 @@ function Footer({ contact }) {
       <div className="wrap">
         {!contact && (
           <Link className="footer-invite" to="/contact">
-            Build with us <Arrow direction="diagonal" size={60} />
+            Contact AxeomLabs <Arrow direction="diagonal" size={60} />
           </Link>
         )}
         <div className="footer-nav">
           <div>
             <Brand />
             <p>
-              Infrastructure for space.
+              Infrastructure beyond Earth.
               <br />
               Est. 2024.
             </p>

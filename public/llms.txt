@@ -13,14 +13,14 @@
 
 ## Mission
 
-AxeomLabs is working on infrastructure for space, starting with communication relays and local data centers for missions on the Moon and Mars. The systems described on this site are research and design concepts.
+AxeomLabs is designing orbital relays and local data centers for missions on the Moon and Mars. Its goal is to make communications and computing infrastructure available across successive missions. The systems described on this site are research and design concepts.
 
-## How the proposed network would work
+## Proposed mission systems
 
-- Orbital relays would carry data between Earth, spacecraft and sites on the surface of other worlds.
-- Local servers could store maps, manuals and copies of web pages such as Wikipedia articles. Updates and new requests would still take time to travel between planets.
-- A mission team could send batches of approved tasks to a server on Mars. The server would schedule the work and send results back while a rover moves on to its next task.
-- Companies and space agencies could share the network across missions.
+- Orbital relays would connect spacecraft and surface stations with Earth.
+- Surface data centers would process observations and store mission plans, technical references and web content.
+- Local servers would coordinate robotic operations within limits set by mission teams on Earth.
+- Space agencies and commercial operators could share network capacity while retaining control of their own data and commands.
 
 ## Long-term plans
 

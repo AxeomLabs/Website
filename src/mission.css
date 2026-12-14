@@ -528,7 +528,6 @@
         .people article,
         .research-grid article,
         .rows > div,
-        .skill,
         .phases > div,
         .enquiry form,
         .gallery-text,
@@ -559,9 +558,6 @@
     .page-hero,
     .gallery {
       overflow: clip;
-    }
-    .skill > div:not([hidden]) {
-      animation: arrive 0.4s both;
     }
   }
 }

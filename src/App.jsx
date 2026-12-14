@@ -1,9 +1,9 @@
 import Mission from './components/Mission'
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Arrow, Label, People, DetailList } from './components/Shared'
+import { Arrow, Label } from './components/Shared'
 import { Enquiry } from './pages/Contact'
-import { STACK_STEPS, FEATURED_WORK, CAPABILITIES } from './company'
+import { FEATURED_WORK } from './company'
 
 const photos = [
   {
@@ -73,15 +73,14 @@ function Gallery() {
       </div>
       <div className="wrap hero-inner">
         <div className="gallery-text">
-          <Label>The long view</Label>
-          <h2>Before the first crew arrives.</h2>
+          <Label>Human exploration</Label>
+          <h2>Beyond a single mission.</h2>
           <p>
-            We want to send robots ahead to set up antennas, connect power and check that a base is ready.
-            Eventually, those robots could also recover stranded equipment and collect samples for the trip
-            back to Earth.
+            Our long-term goal is to support human travel between planets. That starts with infrastructure
+            crews can use on arrival, maintain during their stay and leave in service for the next expedition.
           </p>
-          <Link to="/robotics" className="inline">
-            Explore robotics <Arrow />
+          <Link to="/research" className="inline">
+            Explore our research <Arrow />
           </Link>
         </div>
         <div className="photo-links">
@@ -130,50 +129,14 @@ function Gallery() {
   )
 }
 
-function Capabilities() {
-  const [active, setActive] = useState(0)
-  return (
-    <section id="capabilities" className="wrap band split">
-      <div>
-        <Label>Research</Label>
-        <h2>What happens when plans change?</h2>
-      </div>
-      <div>
-        {CAPABILITIES.map((item, i) => (
-          <div className="skill" key={item.num}>
-            <h3>
-              <button
-                aria-expanded={i === active}
-                aria-controls={'skill-' + i}
-                onClick={() => setActive(active === i ? -1 : i)}
-              >
-                <span className="mono">{item.num}</span>
-                <span>{item.title}</span>
-                <span aria-hidden="true">{i === active ? '−' : '+'}</span>
-              </button>
-            </h3>
-            <div id={'skill-' + i} hidden={i !== active}>
-              <p>{item.desc}</p>
-              <div className="mono">{item.tags.join(' / ')}</div>
-              <Link className="inline" to={item.path}>
-                Explore {item.path.slice(1)} <Arrow />
-              </Link>
-            </div>
-          </div>
-        ))}
-      </div>
-    </section>
-  )
-}
-
 export default function App() {
   return (
     <>
       <Mission />
       <section id="selected-work" className="band">
         <div className="wrap">
-          <Label>Our work</Label>
-          <h2>How the network fits together.</h2>
+          <Label>Proposed mission systems</Label>
+          <h2>From orbit to the surface</h2>
           <div className="projects">
             {FEATURED_WORK.map((item, i) => (
               <Link key={item.path} to={item.path}>
@@ -195,10 +158,10 @@ export default function App() {
                   />
                 </div>
                 <div className="mono">
-                  0{i + 1} &nbsp; / &nbsp; {item.status}
+                  0{i + 1} &nbsp; / &nbsp; {item.area}
                 </div>
                 <h3>
-                  {item.code}
+                  {item.title}
                   <Arrow direction="diagonal" size={26} />
                 </h3>
                 <p>{item.desc}</p>
@@ -207,33 +170,7 @@ export default function App() {
           </div>
         </div>
       </section>
-      <section id="the-stack" className="band muted">
-        <div className="wrap split">
-          <div>
-            <Label>Our plan</Label>
-            <h2>One network for many missions.</h2>
-            <p>
-              A team sending a rover to Mars shouldn’t have to send an entire communications network with it.
-              We want each new mission to be able to use what’s already there.
-            </p>
-            <Link to="/systems" className="inline">
-              Explore the systems <Arrow />
-            </Link>
-          </div>
-          <DetailList items={STACK_STEPS} />
-        </div>
-      </section>
-      <Capabilities />
       <Gallery />
-      <section id="founders-brief" className="wrap band">
-        <div className="section-title">
-          <h2 className="label mono">Founders</h2>
-          <Link to="/founders" className="inline">
-            Meet the founders <Arrow />
-          </Link>
-        </div>
-        <People />
-      </section>
       <Enquiry home />
     </>
   )

@@ -15,8 +15,7 @@ html:not(.interactive) {
       .enquiry form,
       .gallery .photo-bar,
       .filters,
-      .footer-nav nav > button,
-      .skill button span:last-child
+      .footer-nav nav > button
     ) {
     display: none;
   }
@@ -24,13 +23,8 @@ html:not(.interactive) {
     position: absolute;
     background: var(--ink);
   }
-  & .research-areas[hidden],
-  & .skill [hidden] {
+  & .research-areas[hidden] {
     display: block;
-  }
-  & .skill button {
-    cursor: default;
-    pointer-events: none;
   }
 
   & .page-hero .wrap {

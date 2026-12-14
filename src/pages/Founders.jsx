@@ -3,19 +3,9 @@ import { PageHero, Label, People } from '../components/Shared'
 export default function Founders() {
   return (
     <>
-      <PageHero
-        label="Founders"
-        photo="outpost-analog"
-        title={
-          <>
-            The people
-            <br />
-            behind it.
-          </>
-        }
-      >
-        Harinandan J V and Abhishek A S founded AxeomLabs in 2024. We’re working on the communications
-        and computing infrastructure that future missions will need in space.
+      <PageHero label="AxeomLabs" photo="outpost-analog" title="Founders">
+        Harinandan J V and Abhishek A S founded AxeomLabs in 2024. The company focuses on
+        communications and computing infrastructure for lunar and Martian missions.
       </PageHero>
       <section className="wrap band">
         <h2 className="label mono">Leadership</h2>
@@ -23,15 +13,15 @@ export default function Founders() {
       </section>
       <section className="muted band">
         <div className="wrap split">
-          <Label>Our story</Label>
+          <Label>Our purpose</Label>
           <div>
             <p className="statement">
-              We want people to travel between planets. There’s a lot we need to build before they get there.
+              The infrastructure we design for one mission should serve the next.
             </p>
             <p>
-              Think about the first crew on Mars. They’ll need a way to reach home, look up information
-              and find out what’s working at their base. That’s why we’re starting with the network.
-              We want robots to use it to set up and check equipment before anyone arrives.
+              A relay can serve successive landers. A data center can retain years of observations
+              for a crew that has yet to launch. We see this continuity as essential to human travel
+              between planets and, ultimately, between stars.
             </p>
           </div>
         </div>

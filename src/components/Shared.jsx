@@ -36,7 +36,7 @@ export function PageHero({ title, label, photo, children, action, model }) {
         {model && <Inspect model={model} />}
         {action && (
           <Link className="btn" to="/contact">
-            Get in touch <Arrow direction="diagonal" />
+            Contact our team <Arrow direction="diagonal" />
           </Link>
         )}
       </div>

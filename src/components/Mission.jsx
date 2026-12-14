@@ -7,8 +7,8 @@ import { Arrow, Label } from './Shared'
 const steps = [
   ['hero', 'Overview'],
   ['the-lab', 'Our mission'],
-  ['field', 'Local mission planning'],
-  ['precision', 'Robotic repairs'],
+  ['field', 'Local mission control'],
+  ['precision', 'Robotic assembly'],
 ]
 function useMission(sectionRef, canvasRef, setReady, apiRef) {
   useEffect(() => {
@@ -125,17 +125,17 @@ export default function Mission() {
               <h1>
                 Infrastructure
                 <br />
-                for space<span>.</span>
+                beyond Earth<span>.</span>
               </h1>
               <p>
-                We’re starting with communication relays and local data centers for missions on the Moon and Mars.
+                AxeomLabs is designing orbital relays and local data centers for missions on the Moon and Mars.
               </p>
               <div className="actions">
                 <a className="btn" href="#the-lab">
                   Our mission <Arrow direction="down" />
                 </a>
-                <Link className="inline" to="/contact">
-                  Build with us <Arrow direction="diagonal" />
+                <Link className="inline" to="/systems">
+                  Our systems <Arrow direction="diagonal" />
                 </Link>
                 <a className="inline film-link" href="/assets/mission.mp4">
                   Play 3D film <Arrow direction="diagonal" />
@@ -148,13 +148,13 @@ export default function Mission() {
           <div className="wrap">
             <div className="narrative">
               <Label>Our mission</Label>
-              <h2>A server on Mars.</h2>
+              <h2>One network for many missions.</h2>
               <p>
-                A message from Earth can take over 20 minutes to reach Mars. We want a rover to get its next
-                task from a server nearby, even when Earth is out of reach.
+                The same relay could serve an initial lander and support rovers and crews on later missions.
+                Our goal is to make that infrastructure available to space agencies and commercial operators.
               </p>
               <a href="#field" className="inline">
-                How it would work <Arrow direction="down" />
+                Surface operations <Arrow direction="down" />
               </a>
             </div>
           </div>
@@ -162,14 +162,14 @@ export default function Mission() {
         <section className="chapter machine" data-shot="field">
           <div className="wrap">
             <div className="narrative">
-              <Label>Local mission planning</Label>
-              <h2>The next job is ready.</h2>
+              <Label>Mission operations</Label>
+              <h2>Local control.</h2>
               <p>
-                Say a rover is inspecting an antenna. As it sends photos back to Earth, the server on Mars
-                sorts the next batch of tasks by priority.
+                Radio signals take about 3 to 22 minutes to travel from Earth to Mars. A server on Mars
+                could schedule tasks for robots within limits set by mission control.
               </p>
               <a className="inline" href="#precision">
-                A closer look <Arrow direction="down" />
+                Robotic assembly <Arrow direction="down" />
               </a>
               {ready && <small className="mono">Robotic arm concept</small>}
             </div>
@@ -178,11 +178,11 @@ export default function Mission() {
         <section className="chapter machine" data-shot="precision">
           <div className="wrap">
             <div className="narrative">
-              <Label>Future robotics</Label>
-              <h2>Fixing a loose cable.</h2>
+              <Label>Robotic assembly</Label>
+              <h2>Before crews arrive.</h2>
               <p>
-                If the photos show a loose cable, the team could approve a repair. A robot on site would
-                use its own sensors to guide the connector back into place.
+                The same network could support teams of robots as they assemble antennas, connect solar
+                arrays and test the power supply at a future outpost.
               </p>
               <div className="actions">
                 {ready && (

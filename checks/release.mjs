@@ -51,8 +51,10 @@ for (const path of paths.concat('/404')) {
 }
 assert.equal(titles.size, paths.length)
 assert.equal(descriptions.size, paths.length)
-assert.match(docs.get('/'), /communication relays and local data centers/i)
-assert.match(docs.get('/systems'), /Wikipedia on Mars/)
+assert.match(docs.get('/'), /orbital relays and local data centers/i)
+assert.doesNotMatch(docs.get('/'), /Wikipedia|A server on Mars\.|Fixing a loose cable|The next job is ready/i)
+assert.match(docs.get('/systems'), /Wikipedia/)
+assert.match(docs.get('/systems'), /surface survey on Mars/i)
 assert.match(docs.get('/robotics'), /sample return/i)
 for (const [path, html] of docs) {
   for (const [, url] of html.matchAll(/(?:src|href)="(\/[^"]*|#[^"]*)"/g)) {

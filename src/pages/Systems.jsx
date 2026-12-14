@@ -1,77 +1,76 @@
 import { Link } from 'react-router-dom'
 import { PageHero, Label, DetailList, Arrow } from '../components/Shared'
-import { domains, engineeringPhases } from '../company'
+import { relayDesign, surveySteps } from '../company'
 
 export default function Systems() {
   return (
     <>
       <PageHero
         model="moon"
-        title="A network for space."
+        title="Mission systems"
         label="Communications and computing"
         photo="outpost-analog"
       >
-        A signal from Earth takes minutes to reach Mars. We’re designing a network of relays and local
-        data centers so crews and robots can keep working while messages travel between planets.
+        Our proposed network links orbital relays to data centers on the Moon and Mars. Missions could
+        share a link to Earth while processing observations and scheduling work locally.
       </PageHero>
+      <section className="muted band" id="relays">
+        <div className="wrap split">
+          <div>
+            <Label>Communications</Label>
+            <h2>Orbital relays</h2>
+          </div>
+          <DetailList items={relayDesign} />
+        </div>
+      </section>
       <section className="wrap band pair" id="data-centers">
         <div>
-          <Label>Internet access</Label>
-          <h2>Wikipedia on Mars.</h2>
+          <Label>Local computing</Label>
+          <h2>Surface data centers</h2>
           <p>
-            Imagine finding a rock on Mars and looking it up on Wikipedia. If a nearby server had a copy
-            of the article, you could read it right away. The server would download updates whenever it
-            could reach Earth.
+            A surface server could send previews of survey images to Earth. Scientists could then
+            request only the images they need at full resolution, reducing the amount of data sent.
           </p>
           <p>
-            We want crews to use the same websites they use at home. If a page isn’t stored locally,
-            the request still has to reach Earth and the page has to come back.
+            Crews could also access local copies of maps, technical manuals and web resources such as
+            Wikipedia. The server would download updates during contact with Earth. Requests for
+            material stored only on Earth would still require a round trip.
           </p>
-          <Link to="/contact" className="inline">
-            Get in touch <Arrow direction="diagonal" />
-          </Link>
         </div>
         <div className="crop">
           <img
             src="/assets/space/robot-control-board.jpg"
-            alt="Components on a control board"
+            alt="Processor and components on a circuit board"
             loading="lazy"
           />
         </div>
       </section>
-      <section className="muted band" id="relays">
-        <div className="wrap split">
-          <div>
-            <Label>Network design</Label>
-            <h2>How it would work.</h2>
-          </div>
-          <DetailList items={domains} />
-        </div>
-      </section>
-      <section className="wrap band" id="roadmap">
-        <Label>Mission example</Label>
-        <h2>A rover’s day on Mars.</h2>
-        <p>
-          While a rover photographs the rim of a crater, the team on Earth sends the next batch of tasks.
-          A server on Mars could sort them by priority and have the next job ready when the rover finishes.
-        </p>
-        <div className="phases">
-          <div className="mono">
-            <span>Step</span>
-            <span>Who’s involved</span>
-            <span>What happens</span>
-          </div>
-          {engineeringPhases.map((row) => (
-            <div key={row.env}>
-              <h3>{row.env}</h3>
-              <p>{row.primary}</p>
-              <p>{row.chars}</p>
+      <section className="muted band" id="roadmap">
+        <div className="wrap">
+          <Label>Mission scheduling</Label>
+          <h2>A surface survey on Mars</h2>
+          <p>
+            In this example, the team on Earth approves a survey of a crater. A server on Mars adjusts
+            the timing to local conditions while the rover works through the plan.
+          </p>
+          <div className="phases">
+            <div className="mono">
+              <span>Phase</span>
+              <span>Responsibility</span>
+              <span>Operation</span>
             </div>
-          ))}
+            {surveySteps.map((step) => (
+              <div key={step.phase}>
+                <h3>{step.phase}</h3>
+                <p>{step.owner}</p>
+                <p>{step.detail}</p>
+              </div>
+            ))}
+          </div>
+          <Link to="/research" className="inline">
+            Explore our research <Arrow />
+          </Link>
         </div>
-        <Link to="/research" className="inline">
-          Explore the research <Arrow />
-        </Link>
       </section>
     </>
   )

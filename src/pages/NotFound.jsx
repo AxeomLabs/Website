@@ -5,7 +5,7 @@ export default function NotFound() {
   return (
     <PageHero label="Error 404" title="Page not found." photo="moon-surface">
       <Link to="/" className="inline">
-        <Arrow direction="left" /> Back to the lab
+        <Arrow direction="left" /> Return to homepage
       </Link>
     </PageHero>
   )

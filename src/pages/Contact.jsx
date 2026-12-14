@@ -50,23 +50,10 @@ export function Enquiry({ home = false }) {
     <section className={'enquiry band' + (home ? '' : ' standalone')} id="cta">
       <div className="wrap pair">
         <div>
-          <Label>{home ? 'Build with us' : 'Contact'}</Label>
-          <Heading>
-            {home ? (
-              <>
-                Planning
-                <br />
-                a mission?
-              </>
-            ) : (
-              'Get in touch.'
-            )}
-          </Heading>
+          <Label>{home ? 'Contact' : 'AxeomLabs'}</Label>
+          <Heading>{home ? 'Enquiries' : 'Contact us'}</Heading>
           <p>
-            {home
-              ? 'Tell us where you’re headed and what your team needs to stay connected.'
-              : 'Tell us about your mission, ask about our research or suggest a project we could work on together.'}{' '}
-            We respond within 24 to 48 hours.
+            We welcome enquiries about mission requirements, research collaborations and partnerships.
           </p>
           <a className="inline" href={'mailto:' + email}>
             {email} <Arrow direction="diagonal" />
@@ -113,19 +100,19 @@ export function Enquiry({ home = false }) {
                 name="subject"
                 pattern=".*\S.*"
                 maxLength={150}
-                placeholder="What is this about?"
+                placeholder="Subject of your enquiry"
                 readOnly={status === 'sending'}
               />
             </label>
           )}
           <label>
-            {home ? 'What are you trying to build?' : 'Message'}
+            Message
             <textarea
               required
               name="message"
               rows="4"
               maxLength={5000}
-              placeholder="Tell us about your project or idea"
+              placeholder="Describe your enquiry"
               readOnly={status === 'sending'}
               onInput={(e) => e.target.setCustomValidity(e.target.value.trim() ? '' : 'Enter a message.')}
             />
@@ -147,7 +134,7 @@ export function Enquiry({ home = false }) {
           <div role="status" aria-live="polite">
             {status === 'error' && (
               <>
-                We couldn’t confirm delivery. Your message is still here. Try again or email{' '}
+                We couldn’t confirm delivery. Please try again or email{' '}
                 <a href={'mailto:' + email}>{email}</a>.
               </>
             )}
