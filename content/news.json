@@ -72,43 +72,5 @@
     "category": "Development",
     "title": "PNQN 1 enters the simulation record",
     "summary": "Early design files and solver runs established a reference for later aircraft shapes. The team began comparing what changed when it adjusted the angle between the model and the incoming air."
-  },
-  {
-    "author": "harinandan",
-    "sections": [
-      {
-        "heading": "Following an incident through recovery",
-        "paragraphs": [
-          "SENTINEL was built around a sequence that operators can inspect. It starts with an alert, investigates the failure and weighs the risk of a proposed repair before acting.",
-          "Recovery checks and a written postmortem complete the sequence. The public project record includes the dashboard used to follow an incident from the initial alert through those final checks."
-        ]
-      }
-    ],
-    "id": "sentinel",
-    "date": "2026-05-15",
-    "category": "Project archive",
-    "title": "SENTINEL at the ANVIL Hackathon",
-    "summary": "Built for the Omium-sponsored track, SENTINEL investigates infrastructure failures, proposes a repair, checks the recovery and records what happened.",
-    "href": "https://github.com/AxeomLabs/SENTINEL",
-    "link": "View SENTINEL"
-  },
-  {
-    "author": "harinandan",
-    "sections": [
-      {
-        "heading": "Looking for early changes",
-        "paragraphs": [
-          "A sensor reading gains meaning from the pattern around it. SensorProphet explored how anomaly detection could flag a departure from that pattern for a maintenance team to investigate.",
-          "The archived project remains part of the lab’s early software record. Its public repository is linked below."
-        ]
-      }
-    ],
-    "id": "sensorprophet",
-    "date": "2026-01-31",
-    "category": "Project archive",
-    "title": "SensorProphet explores predictive maintenance",
-    "summary": "SensorProphet used anomaly detection to identify unusual patterns in sensor data. The project repository is archived and remains available to read.",
-    "href": "https://github.com/AxeomLabs/SensorProphet",
-    "link": "View the archive"
   }
 ]
