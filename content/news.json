@@ -1,0 +1,108 @@
+[
+  {
+    "sections": [
+      {
+        "heading": "Reading the film",
+        "paragraphs": [
+          "The overhead camera stays fixed for the eight-second sequence. White streaks over the aircraft follow the direction of shear along its skin. Outside the outline, they follow the simulated airflow in a horizontal slice.",
+          "The colour scales for the surface and the surrounding air are separate. Compare patterns within each region. The speed of the animation is illustrative."
+        ]
+      }
+    ],
+    "id": "pnqn-1-airflow",
+    "date": "2026-12-17",
+    "category": "Research film",
+    "title": "Airflow over PNQN 1",
+    "summary": "Follow the white streaks across Concept C, the current shape of our civil research aircraft. The overhead view shows how air moves around the fixed model in a simulation at Mach 0.98.",
+    "caption": "Concept C in simulated airflow. Film by AxeomLabs.",
+    "detail": "Warm colours mark higher pressure and cool colours mark lower pressure. The streaks show direction at an illustrative speed. Whether the aircraft can sustain supersonic flight and recover safely remains an open question.",
+    "video": "/news/pnqn-1-symmetric-flow.mp4",
+    "poster": "/news/pnqn-1-flow.jpg"
+  },
+  {
+    "sections": [
+      {
+        "heading": "One shape, three grids",
+        "paragraphs": [
+          "A flow solver divides the air around the aircraft into small cells. To check how much that choice affected the answer, the team held the model, incoming speed and angle fixed and varied the grid.",
+          "All three calculations reached their numerical stopping target. Even so, one grid predicted lift in the opposite direction to another. That difference matters when assessing whether the aircraft could balance in flight."
+        ]
+      }
+    ],
+    "id": "pnqn-1-mesh",
+    "date": "2026-12-17",
+    "category": "Development",
+    "title": "Why we are checking the airflow grid",
+    "summary": "We ran the same PNQN 1 shape and airflow through three computational grids. The predicted lift changed sign as the grid became finer. We need more consistent results before we can use these simulations to judge the aircraft’s balance."
+  },
+  {
+    "sections": [
+      {
+        "heading": "From orbit to the surface",
+        "paragraphs": [
+          "A relay in orbit could carry a message from a surface station when Earth is below its horizon. A local data center could retain observations until a transmission window opens.",
+          "The design question extends beyond a single lander. If the infrastructure stays in service, a later expedition could use the same network and access records left by an earlier crew."
+        ]
+      }
+    ],
+    "id": "mission-infrastructure",
+    "date": "2026-12-14",
+    "category": "Roadmap",
+    "title": "A network that successive missions could share",
+    "summary": "Our proposed orbital relays would connect surface stations with Earth. Local data centers would keep observations and mission plans available during gaps in contact. The systems are in the research and design stage.",
+    "href": "/systems",
+    "link": "Explore the proposed systems"
+  },
+  {
+    "sections": [
+      {
+        "heading": "Establishing a reference",
+        "paragraphs": [
+          "The December 4 design files and solver histories preserve an early aircraft geometry and the conditions used to study it. Further runs varied the incidence, the angle at which the model meets the oncoming air.",
+          "Keeping the geometry alongside those histories gives later reviews a starting point for comparison. A result from one shape or angle needs that context before it can inform the next design."
+        ]
+      }
+    ],
+    "id": "pnqn-1-initial-studies",
+    "date": "2026-12-04",
+    "category": "Development",
+    "title": "PNQN 1 enters the simulation record",
+    "summary": "Early design files and solver runs established a reference for later aircraft shapes. The team began comparing what changed when it adjusted the angle between the model and the incoming air."
+  },
+  {
+    "sections": [
+      {
+        "heading": "Following an incident through recovery",
+        "paragraphs": [
+          "SENTINEL was built around a sequence that operators can inspect. It starts with an alert, investigates the failure and weighs the risk of a proposed repair before acting.",
+          "Recovery checks and a written postmortem complete the sequence. The public project record includes the dashboard used to follow an incident from the initial alert through those final checks."
+        ]
+      }
+    ],
+    "id": "sentinel",
+    "date": "2026-05-15",
+    "category": "Project archive",
+    "title": "SENTINEL at the ANVIL Hackathon",
+    "summary": "Built for the Omium-sponsored track, SENTINEL investigates infrastructure failures, proposes a repair, checks the recovery and records what happened.",
+    "href": "https://github.com/AxeomLabs/SENTINEL",
+    "link": "View SENTINEL"
+  },
+  {
+    "sections": [
+      {
+        "heading": "Looking for early changes",
+        "paragraphs": [
+          "A sensor reading gains meaning from the pattern around it. SensorProphet explored how anomaly detection could flag a departure from that pattern for a maintenance team to investigate.",
+          "The archived project remains part of the lab’s early software record. Its public repository is linked below."
+        ]
+      }
+    ],
+    "id": "sensorprophet",
+    "date": "2026-01-31",
+    "category": "Project archive",
+    "title": "SensorProphet explores predictive maintenance",
+    "summary": "SensorProphet used anomaly detection to identify unusual patterns in sensor data. The project repository is archived and remains available to read.",
+    "href": "https://github.com/AxeomLabs/SensorProphet",
+    "link": "View the archive"
+  }
+]

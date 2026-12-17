@@ -8,8 +8,10 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test": "npm run lint && npm run build && node checks/release.mjs",
-    "test:browser": "node checks/browser.mjs"
+    "test": "node scripts/story.mjs check && npm run lint && npm run build && node checks/release.mjs",
+    "test:browser": "node checks/browser.mjs",
+    "story:draft": "node scripts/story.mjs draft",
+    "story:prepare": "node scripts/story.mjs prepare"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.1",

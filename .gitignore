@@ -25,3 +25,6 @@ AI_CONTEXT.md
 AxeomLabs_Agent_Prompt.md
 axeomlabs-code-audit.md
 DESIGN.md
+
+.news-drafts/
+content/news.json.tmp

@@ -4,7 +4,8 @@ import Layout from './Layout'
 import Robotics from './pages/Robotics'
 import Systems from './pages/Systems'
 import Research from './pages/Research'
-import News from './pages/News'
+import News, { Story } from './pages/News'
+import { news, storyPath } from './news'
 import Founders from './pages/Founders'
 import PrivacyPolicy from './pages/PrivacyPolicy'
 import TermsOfService from './pages/TermsOfService'
@@ -21,6 +22,7 @@ export default function Website() {
         <Route path="/systems" element={<Systems />} />
         <Route path="/research" element={<Research />} />
         <Route path="/news" element={<News />} />
+        {news.map(item => <Route key={item.id} path={storyPath(item)} element={<Story item={item} />} />)}
         <Route path="/founders" element={<Founders />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/terms-of-service" element={<TermsOfService />} />

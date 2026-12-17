@@ -1,3 +1,4 @@
+import { news, storyPath } from './news.js'
 import { FOUNDERS } from './company.js'
 
 export const origin = 'https://www.axeomlabs.in'
@@ -54,6 +55,9 @@ export const pages = {
     'Find out how the AxeomLabs website handles cookies, browser storage and third-party services.',
     'Cookie Policy',
   ],
+}
+for (const story of news) {
+  pages[storyPath(story)] = [story.title + ' | AxeomLabs', story.summary, story.title]
 }
 const missing = [
   'Page Not Found | AxeomLabs',
@@ -116,6 +120,16 @@ function graph(path) {
     about: { '@id': orgId },
   }
   const entries = [organization, website, page]
+  const story = news.find(item => storyPath(item) === path)
+  if (story) {
+    page.mainEntity = { '@id': url + '#article' }
+    entries.push({
+      '@type': 'NewsArticle', ...page.mainEntity, headline: story.title,
+      description: story.summary, datePublished: story.date, articleSection: story.category,
+      author: { '@id': orgId }, publisher: { '@id': orgId }, mainEntityOfPage: { '@id': page['@id'] },
+      ...((story.image || story.poster) && { image: origin + (story.image || story.poster) }),
+    })
+  }
   if (label) {
     page.breadcrumb = { '@id': url + '#breadcrumb' }
     entries.push({
@@ -123,7 +137,8 @@ function graph(path) {
       ...page.breadcrumb,
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'AxeomLabs', item: origin + '/' },
-        { '@type': 'ListItem', position: 2, name: label, item: url },
+        ...(story ? [{ '@type': 'ListItem', position: 2, name: 'News & Events', item: origin + '/news' }] : []),
+        { '@type': 'ListItem', position: story ? 3 : 2, name: label, item: url },
       ],
     })
   }
@@ -150,19 +165,19 @@ export function headMarkup(path) {
       '">',
   ]
   if (found) {
+    const story = news.find(item => storyPath(item) === path)
     const url = origin + path,
-      image = origin + '/og-image.jpg'
+      image = origin + (story?.image || story?.poster || '/og-image.jpg')
     tags.push('<link data-page rel="canonical" href="' + url + '">')
     const properties = {
-      'og:type': 'website',
+      'og:type': story ? 'article' : 'website',
       'og:site_name': 'AxeomLabs',
       'og:url': url,
       'og:title': title,
       'og:description': description,
       'og:image': image,
-      'og:image:width': '1440',
-      'og:image:height': '900',
-      'og:image:alt': 'AxeomLabs, Infrastructure beyond Earth, alongside a view of the Moon',
+      ...(image.endsWith('/og-image.jpg') && { 'og:image:width': '1440', 'og:image:height': '900' }),
+      'og:image:alt': story?.alt || story?.caption || 'AxeomLabs, Infrastructure beyond Earth, alongside a view of the Moon',
       'twitter:card': 'summary_large_image',
       'twitter:title': title,
       'twitter:description': description,

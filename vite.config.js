@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import { readFile, writeFile } from 'node:fs/promises'
-import { join } from 'node:path'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { dirname, join } from 'node:path'
 import hosting from './vercel.json' with { type: 'json' }
 
 function htmlPages() {
@@ -40,7 +40,7 @@ function htmlPages() {
           return next()
         try {
           const route = path.replace(/\/$/, '').replace(/\.html$/, '')
-          const name = /^\/[a-z-]+$/.test(route) ? route.slice(1) : '404'
+          const name = /^\/(?:news\/)?[a-z0-9-]+$/.test(route) ? route.slice(1) : '404'
           let content
           if (name !== '404')
             content = await readFile(join(dir, name + '.html')).catch((error) => {
@@ -76,6 +76,7 @@ function htmlPages() {
         const template = await readFile(join(options.dir, 'index.html'), 'utf8')
         for (const path of pages) {
           const name = path === '/' ? 'index' : path.slice(1)
+          await mkdir(dirname(join(options.dir, name + '.html')), { recursive: true })
           await writeFile(join(options.dir, name + '.html'), render(template, path))
         }
         await writeFile(join(options.dir, 'sitemap.xml'), sitemap)
