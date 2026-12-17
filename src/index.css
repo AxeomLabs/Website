@@ -344,3 +344,14 @@ dialog p { font-size: 16px }
 .enquiry button:disabled{opacity:.65;cursor:progress}
 .enquiry form a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 .enquiry form [role=status]{line-height:1.5;color:var(--paper)}
+
+.home-news .news-heading {display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:2rem}
+.home-news ul {list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
+.home-news li {border-top:1px solid var(--line)}
+.home-news li a {display:grid;grid-template-columns:minmax(13rem,1fr) minmax(0,2fr) auto;align-items:center;gap:1.5rem;padding-block:1.5rem}
+.home-news h3 {font-size:clamp(1.25rem,2vw,2rem);line-height:1.25}
+.home-news li a:is(:hover,:focus-visible) h3 {text-decoration:underline;text-underline-offset:.18em}
+@media(max-width:720px){
+  .home-news li a {grid-template-columns:1fr auto;gap:.5rem 1rem}
+  .home-news li .mono {grid-column:1/-1}
+}

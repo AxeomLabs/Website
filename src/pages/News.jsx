@@ -1,11 +1,9 @@
 import { Link } from 'react-router-dom'
-import { news, storyPath } from '../news'
+import { news, storyPath, formatNewsDate } from '../news'
 import './news.css'
 
-const ordered = [...news].sort((a, b) => b.date.localeCompare(a.date))
-const formatter = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' })
 function Dateline({ item }) {
-  return <div className="dispatch-meta"><span>{item.category}</span><time dateTime={item.date}>{formatter.format(new Date(item.date))}</time></div>
+  return <div className="dispatch-meta"><span>{item.category}</span><time dateTime={item.date}>{formatNewsDate(item.date)}</time></div>
 }
 
 function Listing({ item, lead = false }) {
@@ -22,7 +20,7 @@ function Listing({ item, lead = false }) {
 }
 
 export default function News() {
-  const [lead, ...archive] = ordered
+  const [lead, ...archive] = news
   return <div className="dispatch wrap">
     <h1>News &amp; Events</h1>
     {lead && <Listing item={lead} lead />}
@@ -32,7 +30,7 @@ export default function News() {
 }
 
 export function Story({ item }) {
-  const next = ordered.find(other => other.id !== item.id)
+  const next = news.find(other => other.id !== item.id)
   return <article className="dispatch dispatch-story wrap">
     <Link className="dispatch-back" to="/news">← News &amp; Events</Link>
     <div className="dispatch-copy">
