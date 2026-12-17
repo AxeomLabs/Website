@@ -21,6 +21,12 @@ export const pages = {
     'The proposed AxeomLabs network combines orbital communications, local data processing and mission scheduling for operations on the Moon and Mars.',
     'Systems',
   ],
+  '/news': [
+    'News & Events | AxeomLabs',
+    'Follow PNQN 1 aircraft development, watch research films and explore project milestones, events and announcements from AxeomLabs.',
+    'News & Events',
+    'CollectionPage',
+  ],
   '/founders': [
     'AxeomLabs Founders | Harinandan J V & Abhishek A S',
     'Harinandan J V and Abhishek A S founded AxeomLabs in 2024 to develop communications and computing infrastructure for space missions.',

@@ -93,12 +93,12 @@ try {
             origin + '/research',
           )
         } else {
-          assert.equal(await p.locator('#nav a:visible').count(), 5)
+          assert.equal(await p.locator('#nav a:visible').count(), 6)
           assert.equal(await p.locator('.chapter:visible').count(), 4)
           assert.equal(await p.locator('.film-link:visible').count(), 1)
           await p.setViewportSize({ width: 390, height: 844 })
           await p.locator('.plain-menu summary').click()
-          assert.equal(await p.locator('#nav a:visible').count(), 5)
+          assert.equal(await p.locator('#nav a:visible').count(), 6)
         }
       }
       if (scripted && ['/systems', '/robotics', '/research'].includes(path)) {

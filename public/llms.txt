@@ -43,6 +43,7 @@ Robots could use the network to assemble and maintain infrastructure before crew
 
 - Home: https://www.axeomlabs.in/
 - Systems: https://www.axeomlabs.in/systems
+- News and events: https://www.axeomlabs.in/news
 - Research: https://www.axeomlabs.in/research
 - Robotics: https://www.axeomlabs.in/robotics
 - Founders: https://www.axeomlabs.in/founders

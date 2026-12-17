@@ -8,6 +8,7 @@ const navigation = [
   ['/systems', 'Systems'],
   ['/research', 'Research'],
   ['/robotics', 'Robotics'],
+  ['/news', 'News & Events'],
   ['/founders', 'Founders'],
 ]
 
