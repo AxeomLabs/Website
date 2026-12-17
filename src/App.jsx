@@ -1,3 +1,5 @@
+import { brandText } from './components/brandText'
+import { authors } from './authors'
 import Mission from './components/Mission'
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -143,8 +145,8 @@ function LatestNews() {
           {news.slice(0, 3).map(story => (
             <li key={story.id}>
               <Link to={storyPath(story)}>
-                <span className="mono">{story.category} · <time dateTime={story.date}>{formatNewsDate(story.date)}</time></span>
-                <h3>{story.title}</h3>
+                <span className="mono">{brandText(story.category)} · <time dateTime={story.date}>{formatNewsDate(story.date)}</time> · {authors[story.author].name}</span>
+                <h3>{brandText(story.title)}</h3>
                 <Arrow size={20} />
               </Link>
             </li>

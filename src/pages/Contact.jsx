@@ -1,3 +1,4 @@
+import { brandText } from '../components/brandText'
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Arrow, Label } from '../components/Shared'
@@ -56,7 +57,7 @@ export function Enquiry({ home = false }) {
             We welcome enquiries about mission requirements, research collaborations and partnerships.
           </p>
           <a className="inline" href={'mailto:' + email}>
-            {email} <Arrow direction="diagonal" />
+            {brandText(email)} <Arrow direction="diagonal" />
           </a>
         </div>
         <form
@@ -135,7 +136,7 @@ export function Enquiry({ home = false }) {
             {status === 'error' && (
               <>
                 We couldn’t confirm delivery. Please try again or email{' '}
-                <a href={'mailto:' + email}>{email}</a>.
+                <a href={'mailto:' + email}>{brandText(email)}</a>.
               </>
             )}
             {status === 'sent' && 'Thank you. Your message was submitted.'}

@@ -1,3 +1,4 @@
+import { brandText } from '../components/brandText'
 import LegalPage from '../components/LegalPage'
 const COMPANY = 'AxeomLabs'
 const EMAIL = 'founder@axeomlabs.in'
@@ -7,9 +8,9 @@ function PrivacyPolicy() {
     <LegalPage title="Privacy Policy">
       <h2>1. Introduction</h2>
       <p>
-        {COMPANY} ("we", "our", or "us") is committed to protecting your privacy. This Privacy Policy explains
+        {brandText(COMPANY)} ("we", "our", or "us") is committed to protecting your privacy. This Privacy Policy explains
         how we collect, use, disclose, and safeguard your information when you visit our website at
-        axeomlabs.in (the "Site").
+        {brandText('axeomlabs.in')} (the "Site").
       </p>
       <h2>2. Information We Collect</h2>
       <h3>2.1 Information You Provide</h3>
@@ -91,7 +92,7 @@ function PrivacyPolicy() {
       <p>
         To exercise any of these rights, please contact us at{' '}
         <a href={`mailto:${EMAIL}`} className="legal-link">
-          {EMAIL}
+          {brandText(EMAIL)}
         </a>
         .
       </p>
@@ -115,7 +116,7 @@ function PrivacyPolicy() {
         If you have any questions about this Privacy Policy or our data practices, please contact us:
         <br />
         <a href={`mailto:${EMAIL}`} className="legal-link">
-          {EMAIL}
+          {brandText(EMAIL)}
         </a>
       </p>
     </LegalPage>

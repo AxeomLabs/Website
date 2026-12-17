@@ -1,3 +1,4 @@
+import { brandText } from '../components/brandText'
 import LegalPage from '../components/LegalPage'
 const COMPANY = 'AxeomLabs'
 const EMAIL = 'founder@axeomlabs.in'
@@ -8,13 +9,13 @@ function TermsOfService() {
     <LegalPage title="Terms of Service" updated="14 December 2026">
       <h2>1. Acceptance of Terms</h2>
       <p>
-        By accessing and using {SITE} (the "Site"), you accept and agree to be bound by these Terms of
+        By accessing and using {brandText(SITE)} (the "Site"), you accept and agree to be bound by these Terms of
         Service. If you do not agree to these terms, please do not use the Site.
       </p>
 
-      <h2>2. About {COMPANY}</h2>
+      <h2>2. About {brandText(COMPANY)}</h2>
       <p>
-        {COMPANY} works on communications and computing infrastructure for space missions. The Site
+        {brandText(COMPANY)} works on communications and computing infrastructure for space missions. The Site
         describes our research and future plans and gives visitors a way to contact us.
       </p>
 
@@ -34,7 +35,7 @@ function TermsOfService() {
       <h2>4. Intellectual Property</h2>
       <p>
         All content on this Site, including but not limited to text, graphics, logos, images, and software, is
-        the property of {COMPANY} or its content suppliers and is protected by applicable intellectual
+        the property of {brandText(COMPANY)} or its content suppliers and is protected by applicable intellectual
         property laws. You may not reproduce, distribute, or create derivative works from any content on the
         Site without our prior written consent.
       </p>
@@ -44,7 +45,7 @@ function TermsOfService() {
         When you submit a contact form, you represent that the information provided is accurate and that you
         have the right to use the email address provided. We may use this information solely to respond to
         your enquiry. Submitting a contact form does not create any contractual obligation on the part of{' '}
-        {COMPANY}.
+        {brandText(COMPANY)}.
       </p>
 
       <h2>6. Disclaimer of Warranties</h2>
@@ -56,7 +57,7 @@ function TermsOfService() {
 
       <h2>7. Limitation of Liability</h2>
       <p>
-        To the fullest extent permitted by law, {COMPANY} shall not be liable for any indirect, incidental,
+        To the fullest extent permitted by law, {brandText(COMPANY)} shall not be liable for any indirect, incidental,
         special, consequential, or punitive damages arising from your use of or inability to use the Site or
         its content.
       </p>
@@ -88,7 +89,7 @@ function TermsOfService() {
       <p>
         If you have any questions about these Terms, please contact us at{' '}
         <a href={`mailto:${EMAIL}`} className="legal-link">
-          {EMAIL}
+          {brandText(EMAIL)}
         </a>
         .
       </p>

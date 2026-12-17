@@ -1,5 +1,6 @@
 [
   {
+    "author": "harinandan",
     "sections": [
       {
         "heading": "Reading the film",
@@ -20,6 +21,7 @@
     "poster": "/news/pnqn-1-flow.jpg"
   },
   {
+    "author": "harinandan",
     "sections": [
       {
         "heading": "One shape, three grids",
@@ -36,6 +38,7 @@
     "summary": "We ran the same PNQN 1 shape and airflow through three computational grids. The predicted lift changed sign as the grid became finer. We need more consistent results before we can use these simulations to judge the aircraft’s balance."
   },
   {
+    "author": "harinandan",
     "sections": [
       {
         "heading": "From orbit to the surface",
@@ -54,6 +57,7 @@
     "link": "Explore the proposed systems"
   },
   {
+    "author": "harinandan",
     "sections": [
       {
         "heading": "Establishing a reference",
@@ -70,6 +74,7 @@
     "summary": "Early design files and solver runs established a reference for later aircraft shapes. The team began comparing what changed when it adjusted the angle between the model and the incoming air."
   },
   {
+    "author": "harinandan",
     "sections": [
       {
         "heading": "Following an incident through recovery",
@@ -88,6 +93,7 @@
     "link": "View SENTINEL"
   },
   {
+    "author": "harinandan",
     "sections": [
       {
         "heading": "Looking for early changes",

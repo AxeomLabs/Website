@@ -1,3 +1,4 @@
+import { authors } from './authors.js'
 import { news, storyPath } from './news.js'
 import { FOUNDERS } from './company.js'
 
@@ -126,7 +127,7 @@ function graph(path) {
     entries.push({
       '@type': 'NewsArticle', ...page.mainEntity, headline: story.title,
       description: story.summary, datePublished: story.date, articleSection: story.category,
-      author: { '@id': orgId }, publisher: { '@id': orgId }, mainEntityOfPage: { '@id': page['@id'] },
+      author: { '@type': 'Person', name: authors[story.author].name, jobTitle: authors[story.author].role, url: authors[story.author].portfolio || authors[story.author].linkedin }, publisher: { '@id': orgId }, mainEntityOfPage: { '@id': page['@id'] },
       ...((story.image || story.poster) && { image: origin + (story.image || story.poster) }),
     })
   }

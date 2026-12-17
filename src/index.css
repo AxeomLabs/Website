@@ -355,3 +355,5 @@ dialog p { font-size: 16px }
   .home-news li a {grid-template-columns:1fr auto;gap:.5rem 1rem}
   .home-news li .mono {grid-column:1/-1}
 }
+
+.company-wordmark { font-family: Axeom, sans-serif; font-weight: 400; font-style: normal; text-transform: uppercase; }

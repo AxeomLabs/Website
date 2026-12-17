@@ -1,3 +1,4 @@
+import { brandText } from './brandText'
 import Inspect from './Inspect'
 import { Link } from 'react-router-dom'
 import { FOUNDERS } from '../company'
@@ -20,7 +21,7 @@ export function Arrow({ direction = 'right', size = 19 }) {
 }
 
 export function Label({ children }) {
-  return <div className="label mono">{children}</div>
+  return <div className="label mono">{brandText(children)}</div>
 }
 
 export function PageHero({ title, label, photo, children, action, model }) {

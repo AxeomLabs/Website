@@ -1,10 +1,11 @@
+import { authors } from '../src/authors.js'
 import { readFile, writeFile, mkdir, rename } from 'node:fs/promises'
 import { resolve, join } from 'node:path'
 import { parseArgs } from 'node:util'
 import assert from 'node:assert/strict'
 
 const { positionals, values } = parseArgs({
-  allowPositionals: true, options: { idea: { type: 'string' } },
+  allowPositionals: true, options: { author: { type: 'string' }, idea: { type: 'string' } },
 })
 const [command, input] = positionals
 const drafts = resolve('.news-drafts')
@@ -13,6 +14,7 @@ const stories = JSON.parse(await readFile(catalog, 'utf8'))
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 
 function validate(item) {
+  assert(Object.hasOwn(authors, item.author), 'Choose harinandan or abhishek as the story author')
   assert(slug.test(item.id), 'Use a lowercase hyphenated ID')
   for (const field of ['title', 'summary', 'category']) assert(item[field]?.trim(), 'Missing ' + field)
   assert(/^\d{4}-\d{2}-\d{2}$/.test(item.date) && new Date(item.date).toISOString().startsWith(item.date), 'Check publication date')
@@ -32,7 +34,8 @@ if (command === 'check') {
   await mkdir(drafts, { recursive: true })
   const path = join(drafts, id + '.json')
   const date = new Intl.DateTimeFormat('en-CA',{ timeZone:'Asia/Kolkata', year:'numeric',month:'2-digit',day:'2-digit' }).format(new Date())
-  const item = { id, date, category:'Research update', title:input, summary:'', sections:[{ heading:'', paragraphs:[''] }] }
+  assert(Object.hasOwn(authors, values.author), 'Supply --author harinandan or --author abhishek')
+  const item = { id, date, author:values.author, category:'Research update', title:input, summary:'', sections:[{ heading:'', paragraphs:[''] }] }
   await writeFile(path, JSON.stringify({idea:values.idea || '', story:item}, null, 2)+'\n', {flag:'wx'})
   console.log(path)
 } else if (command === 'prepare' && input) {
@@ -42,4 +45,4 @@ if (command === 'check') {
   await writeFile(catalog + '.tmp', JSON.stringify([story, ...stories], null, 2)+'\n', { flag:'wx' })
   await rename(catalog + '.tmp', catalog)
   console.log('Ready to review and push: /news/' + story.id)
-} else throw Error('Use story:draft -- "Headline" --idea "Reporting angle", or story:prepare -- <draft path>')
+} else throw Error('Use story:draft -- "Headline" --author harinandan|abhishek --idea "Reporting angle", or story:prepare -- <draft path>')

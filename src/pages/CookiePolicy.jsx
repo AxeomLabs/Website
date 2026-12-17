@@ -1,10 +1,11 @@
+import { brandText } from '../components/brandText'
 import LegalPage from '../components/LegalPage'
 export default function CookiePolicy() {
   return (
     <LegalPage title="Cookie Policy">
       <h2>How this site works</h2>
       <p>
-        The AxeomLabs website does not set analytics or advertising cookies. You can read the site and explore
+        The {brandText('AxeomLabs')} website does not set analytics or advertising cookies. You can read the site and explore
         the models without accepting cookies or creating an account.
       </p>
       <h2>Browser storage</h2>
@@ -21,7 +22,7 @@ export default function CookiePolicy() {
       </p>
       <h2>Questions</h2>
       <p>
-        Contact <a href="mailto:founder@axeomlabs.in">founder@axeomlabs.in</a> with questions about this
+        Contact <a href="mailto:founder@axeomlabs.in">{brandText('founder@axeomlabs.in')}</a> with questions about this
         policy.
       </p>
     </LegalPage>

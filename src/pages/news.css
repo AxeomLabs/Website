@@ -17,11 +17,11 @@
 .dispatch-copy h1 {font-size:clamp(2.7rem,6vw,5.4rem);margin:1rem 0}
 .dispatch-copy p {line-height:1.7;margin:1rem 0}
 .dispatch-copy .dispatch-deck {font-size:clamp(1.2rem,2vw,1.55rem)}
-.dispatch-byline,.dispatch-copy figcaption,.dispatch-next span {color:var(--dim);font-size:.9rem}
+.dispatch-byline,.dispatch-copy figcaption,.dispatch-next > span {color:var(--dim);font-size:.9rem}
 .dispatch-copy figure {margin:2rem 0}
 .dispatch-copy figure img,.dispatch-copy video {width:100%;max-height:65svh;object-fit:contain;background:#080b0f}
 .dispatch-copy figcaption {margin-top:.6rem}
 .dispatch-copy h2 {font-size:1.8rem;margin:2rem 0 .6rem}
 .dispatch-event,.dispatch-next {border-block:1px solid var(--line);padding:1rem 0;margin:2rem 0}
-.dispatch-next span,.dispatch-next a {display:block;margin:.5rem 0}
+.dispatch-next > span,.dispatch-next a {display:block;margin:.5rem 0}
 @media(max-width:720px){.dispatch-lead:has(img),.dispatch-archive {grid-template-columns:1fr}.dispatch-archive {gap:1.6rem}.dispatch-lead img {height:250px}}

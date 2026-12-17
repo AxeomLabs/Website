@@ -1,10 +1,11 @@
+import { brandText } from '../components/brandText'
 import { PageHero, Label, People } from '../components/Shared'
 
 export default function Founders() {
   return (
     <>
       <PageHero label="AxeomLabs" photo="outpost-analog" title="Founders">
-        Harinandan J V and Abhishek A S founded AxeomLabs in 2024. The company focuses on
+        Harinandan J V and Abhishek A S founded {brandText('AxeomLabs')} in 2024. The company focuses on
         communications and computing infrastructure for lunar and Martian missions.
       </PageHero>
       <section className="wrap band">

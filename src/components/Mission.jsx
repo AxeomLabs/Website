@@ -1,3 +1,4 @@
+import { brandText } from './brandText'
 import { bindStory } from '../scene/timeline'
 import { createView, useModelEvents, mountModel } from '../scene/interact'
 import { useEffect, useRef, useState } from 'react'
@@ -128,7 +129,7 @@ export default function Mission() {
                 beyond Earth<span>.</span>
               </h1>
               <p>
-                AxeomLabs is designing orbital relays and local data centers for missions on the Moon and Mars.
+                {brandText('AxeomLabs')} is designing orbital relays and local data centers for missions on the Moon and Mars.
               </p>
               <div className="actions">
                 <a className="btn" href="#the-lab">
