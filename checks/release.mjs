@@ -1,6 +1,8 @@
 import { strict as assert } from 'node:assert'
 import { readFile, readdir, stat } from 'node:fs/promises'
+import { join, relative, sep } from 'node:path'
 import { gzipSync } from 'node:zlib'
+import { checkMedia } from './media.mjs'
 import { pages, origin } from '../src/metadata.js'
 const titles = new Set(),
   descriptions = new Set()
@@ -14,6 +16,63 @@ assert.match(
   await readFile('dist/robots.txt', 'utf8'),
   /Allow: \/\s+Sitemap: https:\/\/www\.axeomlabs\.in\/sitemap\.xml/,
 )
+const vercel = JSON.parse(await readFile('vercel.json', 'utf8'))
+const siteHeaders = vercel.headers.find(({ source }) => source === '/(.*)').headers
+const contentSecurityPolicy = siteHeaders.find(({ key }) => key === 'Content-Security-Policy').value
+const permissionsPolicy = siteHeaders.find(({ key }) => key === 'Permissions-Policy').value
+assert.match(contentSecurityPolicy, /frame-ancestors 'none'/)
+assert.match(contentSecurityPolicy, /base-uri 'none'/)
+assert.match(contentSecurityPolicy, /(?:^|; )script-src 'self';/)
+assert.match(contentSecurityPolicy, /(?:^|; )connect-src 'self' https:\/\/api\.web3forms\.com;/)
+assert.match(contentSecurityPolicy, /(?:^|; )form-action 'self'(?:;|$)/)
+assert.match(permissionsPolicy, /camera=\(\)/)
+assert.match(permissionsPolicy, /geolocation=\(\)/)
+assert.match(permissionsPolicy, /accelerometer=\(\)/)
+assert.match(permissionsPolicy, /usb=\(\)/)
+const securityTxt = await readFile('dist/.well-known/security.txt', 'utf8')
+assert.match(securityTxt, /^Contact: https:\/\/www\.axeomlabs\.in\/contact$/m)
+assert.match(securityTxt, /^Canonical: https:\/\/www\.axeomlabs\.in\/.well-known\/security\.txt$/m)
+assert.match(securityTxt, /^Preferred-Languages: en$/m)
+async function builtFiles(directory = 'dist') {
+  const paths = []
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const path = join(directory, entry.name)
+    const relativePath = relative('dist', path).split(sep).join('/')
+    if (entry.isDirectory()) {
+      if (['.git', 'node_modules', '.ssh', '.aws'].includes(entry.name)) paths.push(relativePath + '/')
+      else paths.push(...(await builtFiles(path)))
+    } else {
+      paths.push(relativePath)
+    }
+  }
+  return paths
+}
+const outputPaths = await builtFiles()
+const forbiddenOutputPaths = outputPaths.filter((path) => {
+  const name = path.replace(/\/$/u, '').split('/').at(-1)
+  return (
+    /^\.env(?:\..*)?$/iu.test(name) ||
+    name === '.git' ||
+    name === '.DS_Store' ||
+    name === 'node_modules' ||
+    ['.npmrc', '.yarnrc', '.pypirc', '.netrc', '.ssh', '.aws'].includes(name) ||
+    /^package(?:-lock)?\.json$/iu.test(name) ||
+    /^wrangler\.jsonc$/iu.test(name) ||
+    /^\.#.+$/u.test(name) ||
+    /^core(?:\.\d+)?$/iu.test(name) ||
+    /(?:~|\.(?:map|bak|backup|old|orig|log|zip|tar|tgz|gz|swp|swo|tmp|temp|save|pem|key|p12|pfx|jks|sqlite|db|sql))$/iu.test(name)
+  )
+})
+assert.deepEqual(forbiddenOutputPaths, [], 'Published output contains source maps, repository data, environment files, or backups')
+console.log(await checkMedia('dist', outputPaths), 'media files checked')
+for (const path of outputPaths.filter((path) => /\.(?:js|css)$/iu.test(path))) {
+  const asset = await readFile(join('dist', path), 'utf8')
+  assert.doesNotMatch(asset, /(?:\/\*[#@]|\/\/[#@])\s*sourceMappingURL=/u, path + ' exposes a source map reference')
+}
+const securityExpiry = [...securityTxt.matchAll(/^Expires: (.+)$/gm)]
+assert.equal(securityExpiry.length, 1, 'security.txt has exactly one expiry')
+assert(Date.parse(securityExpiry[0][1]) > Date.now(), 'security.txt expiry is in the future')
+assert(Date.parse(securityExpiry[0][1]) < Date.now() + 366 * 24 * 60 * 60 * 1000, 'security.txt expiry is within a year')
 const docs = new Map()
 const abhishekLinkedIn = 'https://www.linkedin.com/in/abhishekas7/'
 const companySummary = await readFile('dist/llms.txt', 'utf8')

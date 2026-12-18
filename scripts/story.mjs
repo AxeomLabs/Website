@@ -12,6 +12,7 @@ const drafts = resolve('.news-drafts')
 const catalog = resolve('content/news.json')
 const stories = JSON.parse(await readFile(catalog, 'utf8'))
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
+const localMedia = /^\/[a-z0-9][a-z0-9/_-]*\.(?:avif|gif|jpe?g|mp4|png|webm|webp)$/iu
 
 function validate(item) {
   assert(Object.hasOwn(authors, item.author), 'Choose harinandan or abhishek as the story author')
@@ -20,8 +21,15 @@ function validate(item) {
   assert(/^\d{4}-\d{2}-\d{2}$/.test(item.date) && new Date(item.date).toISOString().startsWith(item.date), 'Check publication date')
   assert(item.sections?.length && item.sections.every(s => s.paragraphs?.length && s.paragraphs.every(p => p.trim())), 'Complete the article body')
   if (item.href) assert(/^(https:\/\/|\/(?!\/))/.test(item.href) && item.link?.trim(), 'Check source URL and label')
-  if (item.video) assert(item.poster && item.caption, 'Add a film poster and caption')
-  if (item.image) assert(item.alt && item.caption, 'Add image alt text and a caption')
+  if (item.video) {
+    assert(localMedia.test(item.video), 'Use a local media asset for the film')
+    assert(localMedia.test(item.poster), 'Use a local media asset for the poster')
+    assert(item.caption, 'Add a film caption')
+  }
+  if (item.image) {
+    assert(localMedia.test(item.image), 'Use a local media asset for the image')
+    assert(item.alt && item.caption, 'Add image alt text and a caption')
+  }
   if (item.category === 'Event') assert(item.event?.when && item.event?.where, 'Add the confirmed event time and venue')
 }
 
