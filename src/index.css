@@ -69,11 +69,11 @@ p + .inline, p + .btn, h2 + .inline { margin-top: 25px }
 /* Masthead */
 header { position: fixed; inset: 0 0 auto; z-index: 5; transition: background .3s; border-bottom: 1px solid var(--line) }
 header.scrolled, header.menu-open { background: #07090cf2; backdrop-filter: blur(16px) }
-.nav { height: var(--header); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center }
-.brand { font: 400 clamp(19px, 1.55vw, 28px)/1 Axeom, sans-serif; letter-spacing: .11em; display: inline-flex; align-items: flex-start; width: fit-content; color: white }
-.brand::after { content: 'TM'; margin: .35em 0 0 .4em; font: 500 8px 'DM Sans Variable', sans-serif; letter-spacing: 0 }
+.nav { gap: 26px; font-size: clamp(14px, 1vw, 18px); height: var(--header); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center }
+.brand { line-height: 1.5; letter-spacing: .11em; display: inline-block; white-space: nowrap; width: fit-content; color: white }
+.brand::after { content: 'TM'; margin-left: .4em; vertical-align: super; font: 500 8px 'DM Sans Variable', sans-serif; letter-spacing: 0 }
 .nav nav { display: flex; align-items: center; gap: clamp(24px, 2.8vw, 58px) }
-.nav nav a { font-size: clamp(14px, 1vw, 18px); font-weight: 470; color: #c5c9cf; position: relative; padding: 10px 0 }
+.nav nav a { font-weight: 470; color: #c5c9cf; position: relative; padding: 10px 0 }
 .nav nav :is(.active, a:hover) { color: white }
 .nav nav a::before { content: ''; height: 5px; width: 5px; border-radius: 50%; background: var(--blue); position: absolute; top: calc(50% - 2.5px); left: -13px; transform: scale(0); transition: transform .2s }
 .nav nav .active::before { transform: scale(1) }
@@ -199,7 +199,8 @@ small { color: var(--dim); line-height: 1.5 }
 /* Footer */
 footer { background: #040507; color: #c5cad2; font-size: 15px }
 .footer-invite, .credits { display: flex; justify-content: space-between; align-items: center; padding-block: 30px }
-.footer-invite { padding-block: 55px; font-size: clamp(40px, 5.5vw, 110px); line-height: 1.05; letter-spacing: -.05em; color: white; font-weight: 500 }
+.footer-invite { padding-block: 55px; font-size: min(5.3vw, 108px); line-height: 1.05; letter-spacing: -.05em; color: white; font-weight: 500 }
+.footer-invite .company-wordmark { letter-spacing: normal }
 .footer-invite .arrow { color: var(--blue) }
 .footer-nav { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; padding-block: 70px; border-block: 1px solid var(--line) }
 .footer-nav p { font-size: 15px; margin-block: 24px }
@@ -223,8 +224,9 @@ dialog p { font-size: 16px }
 /* Narrow layouts */
 @media (max-width: 1050px) {
   :root { --gutter: 5vw }
-  .nav { grid-template-columns: auto 1fr auto; gap: 28px }
-  .nav nav { justify-content: center }
+  .nav { grid-template-columns: auto 1fr auto; gap: 24px; font-size: 13px }
+  .nav nav { justify-content: center; gap: 21px }
+  .contact-link { padding-inline: 12px; gap: 10px }
   .rows > div { grid-template-columns: 1fr; gap: 10px }
   .rows dd { margin-left: 39px }
   .projects h3 { font-size: 21px }
@@ -236,7 +238,7 @@ dialog p { font-size: 16px }
 }
 @media (max-width: 890px) {
   :root { --header: 70px }
-  .nav { grid-template-columns: 1fr auto auto; gap: 20px }
+  .nav { grid-template-columns: 1fr auto auto; gap: 20px; font-size: 14px }
   .toggle { display: grid; place-content: center; gap: 6px; grid-column: 3; grid-row: 1; width: 44px; height: 44px; margin-right: -10px }
   .toggle span { width: 23px; height: 1.5px; background: white; transition: transform .25s }
   .menu-open .toggle span:first-child { transform: translateY(3.75px) rotate(45deg) }
@@ -269,9 +271,8 @@ dialog p { font-size: 16px }
 }
 @media (max-width: 650px) {
   :root { --space: 62px; --gutter: 6vw; --header: 67px }
-  .brand { font-size: 17px }
   .brand::after { font-size: 6px }
-  .nav { gap: 13px }
+  .nav { gap: 13px; font-size: 13px }
   .contact-link { font-size: 13px; min-height: 35px; padding-inline: 11px }
   .hero-inner { min-height: max(640px, 100svh) }
   .hero h1, .page-hero h1, h1 { font-size: min(11.75vw, 68px); letter-spacing: -.046em; line-height: 1.035 }
@@ -319,11 +320,11 @@ dialog p { font-size: 16px }
   .enquiry form { grid-template-columns: 1fr }
   .footer-nav { grid-template-columns: 1fr 1fr; gap: 32px 16px; padding-block: 46px }
   .footer-nav nav { gap: 18px }
-  .footer-invite { padding-block: 35px }
+  .footer-invite { padding-block: 35px; font-size: 6.4vw }
   .footer-invite .arrow { width: 42px; height: 42px }
   .credits { gap: 24px; flex-wrap: wrap; padding-block: 24px }
   .legal nav { font-size: 14px; gap: 16px }
-  .legal-body h2 { font-size: 26px }
+  .legal-body h2 { font-size: min(7.5vw, 26px) }
   .legal-body :is(p,ul) { font-size: 16px }
   .cookie-table > div { font-size: 13px }
 }
@@ -331,8 +332,8 @@ dialog p { font-size: 16px }
   .photo-bar .counter { display: none }
   .actions { gap: 18px }
   .actions .btn { gap: 8px; padding-inline: 12px }
-  .brand { font-size: 15px }
-  .nav { gap: 10px }
+  .nav { gap: 9px; font-size: min(13px, calc(7vw - 12px)) }
+  .contact-link { padding-inline: 7px; gap: 5px }
   .hero-text p { font-size: 16px }
   .hero-text { padding-bottom: 45px }
 }
@@ -361,7 +362,11 @@ dialog p { font-size: 16px }
   font-weight: 400;
   font-style: normal;
   text-transform: uppercase;
-  /* Align the raised glyphs with adjacent capitals without changing line height. */
+  /* Axeom capitals span .388em and sit .306em above the baseline.
+     Match the surrounding .7em capitals without increasing line spacing. */
+  font-size: 1.8em;
+  line-height: 0;
+  white-space: nowrap;
   position: relative;
-  top: .15em;
+  top: .306em;
 }

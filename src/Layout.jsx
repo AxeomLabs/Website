@@ -16,7 +16,7 @@ const navigation = [
 function Brand() {
   return (
     <Link className="brand" to="/" aria-label="AxeomLabs home">
-      AXEOMLABS
+      {brandText('AxeomLabs')}
     </Link>
   )
 }
@@ -136,7 +136,7 @@ function Footer({ contact }) {
           </nav>
         </div>
         <div className="credits">
-          © {new Date().getFullYear()} {brandText('AxeomLabs')}. All rights reserved.
+          <span>© {new Date().getFullYear()} {brandText('AxeomLabs')}. All rights reserved.</span>
           <a href="#top">
             Back to top <Arrow direction="up" size={17} />
           </a>

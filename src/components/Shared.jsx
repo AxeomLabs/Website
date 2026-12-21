@@ -21,7 +21,7 @@ export function Arrow({ direction = 'right', size = 19 }) {
 }
 
 export function Label({ children }) {
-  return <div className="label mono">{brandText(children)}</div>
+  return <div className="label mono"><span>{brandText(children)}</span></div>
 }
 
 export function PageHero({ title, label, photo, children, action, model }) {
