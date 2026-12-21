@@ -1,5 +1,44 @@
 [
   {
+    "id": "introducing-thon-doe",
+    "date": "2026-12-21",
+    "author": "harinandan",
+    "category": "Founder statement",
+    "title": "Introducing Thon Doe",
+    "summary": "Today we’re introducing Thon Doe, our humanoid robotics program at AxeomLabs. We want to build and maintain infrastructure in space before the first crew arrives.",
+    "image": "/assets/stills/1.webp",
+    "alt": "Light breaking over the cratered horizon of the Moon.",
+    "caption": "The lunar horizon, visualized by AxeomLabs using surface maps from NASA’s Scientific Visualization Studio.",
+    "detail": "Say we send a communications system to the Moon. We send the spare parts along with it. A few months later, a component fails.",
+    "sections": [
+      {
+        "paragraphs": [
+          "The replacement is right there. Who’s going to install it?",
+          "When I say I want humanity to become a multiplanetary civilization, this is the kind of thing I keep thinking about. A lot of the work that goes into making a place habitable has to happen before any of us get there.",
+          "That’s why we’re starting with maintenance. We want Thon Doe to be able to inspect equipment, replace a faulty component and check whether the system is working again."
+        ]
+      },
+      {
+        "heading": "Where we are today",
+        "paragraphs": [
+          "In one of our early simulations, we moved a panel a little farther away. Thon Doe reached out and missed it.",
+          "We went back, made some changes and ran the same test again. This time, Thon Doe adjusted its reach and held steady contact with the panel. When we put the panel well out of reach in a separate test, Thon Doe didn’t try to reach it.",
+          "What we’ve demonstrated so far is controlled contact in simulation. Picking up a part, fitting it into place and carrying out a repair on physical hardware are still ahead of us."
+        ]
+      },
+      {
+        "heading": "Who puts it there the first time?",
+        "paragraphs": [
+          "I keep coming back to that spare part. If we could send a robot to replace a component on the Moon, could we send it ahead to put the whole station together?",
+          "That’s where we want to take Thon Doe. At AxeomLabs, we want to build the communications and computing systems that future crews will depend on, and the robots that can put those systems together and keep them running.",
+          "By the time the first crew calls home, we want the line to be open."
+        ]
+      }
+    ],
+    "href": "/robotics",
+    "link": "Explore our work in planetary robotics"
+  },
+  {
     "author": "harinandan",
     "sections": [
       {
