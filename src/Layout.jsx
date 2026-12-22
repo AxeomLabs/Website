@@ -1,4 +1,3 @@
-import { brandText } from './components/brandText'
 import useSEO from './hooks/useSEO'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
@@ -13,10 +12,14 @@ const navigation = [
   ['/founders', 'Founders'],
 ]
 
+function Wordmark() {
+  return <span className="company-wordmark">AXEOMLABS</span>
+}
+
 function Brand() {
   return (
     <Link className="brand" to="/" aria-label="AxeomLabs home">
-      {brandText('AxeomLabs')}
+      <Wordmark />
     </Link>
   )
 }
@@ -94,7 +97,7 @@ function Footer({ contact }) {
       <div className="wrap">
         {!contact && (
           <Link className="footer-invite" to="/contact">
-            <span>Contact {brandText('AxeomLabs')}</span> <Arrow direction="diagonal" size={60} />
+            <span>Contact <Wordmark /></span> <Arrow direction="diagonal" size={60} />
           </Link>
         )}
         <div className="footer-nav">
@@ -105,7 +108,7 @@ function Footer({ contact }) {
               <br />
               Est. 2024.
             </p>
-            <a href="mailto:founder@axeomlabs.in">{brandText('founder@axeomlabs.in')}</a>
+            <a href="mailto:founder@axeomlabs.in">founder@axeomlabs.in</a>
           </div>
           <nav aria-label="Explore">
             <h2 className="mono">Explore</h2>
@@ -136,7 +139,7 @@ function Footer({ contact }) {
           </nav>
         </div>
         <div className="credits">
-          <span>© {new Date().getFullYear()} {brandText('AxeomLabs')}. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} <Wordmark />. All rights reserved.</span>
           <a href="#top">
             Back to top <Arrow direction="up" size={17} />
           </a>

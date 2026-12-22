@@ -32,12 +32,15 @@
 }
 .chapter-stop {
   position: absolute;
-  top: calc(var(--beat) * var(--stride));
+  top: 0;
   width: 1px;
   height: 1px;
   scroll-margin-top: calc(-1 * var(--header));
   pointer-events: none;
 }
+.chapter-stop.beat-1 { top: var(--stride); }
+.chapter-stop.beat-2 { top: calc(var(--stride) + var(--stride)); }
+.chapter-stop.beat-3 { top: calc(var(--stride) + var(--stride) + var(--stride)); }
 .stage-backdrop {
   background: var(--still-0) center center / contain no-repeat;
 }
@@ -613,7 +616,8 @@
   z-index: 1;
 }
 .model-display {
-  height: clamp(240px, 53dvh, 680px);
+  height: clamp(240px, 53vh, 680px);
+  height: clamp(240px, 53svh, 680px);
   position: relative;
   margin-block: 12px;
   display: grid;
@@ -769,9 +773,6 @@
 
 /* Keep chapter navigation in reach on compact screens and landscape phones. */
 @media (max-height: 640px) and (max-width: 700px), (max-height: 489px) and (min-width: 701px) {
-  :root {
-    --header: 52px;
-  }
   .mission {
     --scene: 100svh;
   }
@@ -877,5 +878,13 @@
   }
   .safety-light {
     background: linear-gradient(90deg, #040609 40%, transparent 54%);
+  }
+}
+
+@supports not (height: 100svh) {
+  .mission { --scene: max(620px, 100vh) }
+  .stage-footer { bottom: 24px }
+  @media (orientation: landscape) and (max-height: 620px) {
+    .mission { --scene: max(320px, 100vh) }
   }
 }

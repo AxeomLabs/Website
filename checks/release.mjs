@@ -3,7 +3,12 @@ import { readFile, readdir, stat } from 'node:fs/promises'
 import { join, relative, sep } from 'node:path'
 import { gzipSync } from 'node:zlib'
 import { checkMedia } from './media.mjs'
+import { films } from '../src/films.js'
 import { pages, origin } from '../src/metadata.js'
+if (process.env.VITE_CONTACT_PROVIDER === 'worker') {
+  assert(process.env.VITE_TURNSTILE_SITE_KEY?.trim(), 'Production contact form requires VITE_TURNSTILE_SITE_KEY')
+}
+
 const titles = new Set(),
   descriptions = new Set()
 const paths = Object.keys(pages)
@@ -22,9 +27,9 @@ const contentSecurityPolicy = siteHeaders.find(({ key }) => key === 'Content-Sec
 const permissionsPolicy = siteHeaders.find(({ key }) => key === 'Permissions-Policy').value
 assert.match(contentSecurityPolicy, /frame-ancestors 'none'/)
 assert.match(contentSecurityPolicy, /base-uri 'none'/)
-assert.match(contentSecurityPolicy, /(?:^|; )script-src 'self';/)
-assert.match(contentSecurityPolicy, /(?:^|; )connect-src 'self' https:\/\/api\.web3forms\.com;/)
-assert.match(contentSecurityPolicy, /(?:^|; )form-action 'self'(?:;|$)/)
+assert.doesNotMatch(contentSecurityPolicy, /style-src[^;]*unsafe-inline/)
+assert.match(contentSecurityPolicy, /connect-src [^;]*https:\/\/api\.web3forms\.com/)
+assert.match(permissionsPolicy, /autoplay=\(self\)/)
 assert.match(permissionsPolicy, /camera=\(\)/)
 assert.match(permissionsPolicy, /geolocation=\(\)/)
 assert.match(permissionsPolicy, /accelerometer=\(\)/)
@@ -84,13 +89,13 @@ for (const file of ['llms.txt', 'site.webmanifest']) {
   assert.match(summary, /relays/i)
   assert.match(summary, /data centers/i)
 }
-for (const path of paths.concat('/404')) {
+for (const path of paths.concat(Object.keys(films), '/404')) {
   const html = await readFile('dist/' + (path === '/' ? 'index' : path.slice(1)) + '.html', 'utf8')
   docs.set(path, html)
   assert.doesNotMatch(html, oldPositioning, path + ' outdated mission')
   assert.equal((html.match(/<h1\b/g) || []).length, 1, path + ' heading')
   assert.doesNotMatch(html, /Local prototype|Preview message|—|\bIndia(n)?\b|&mdash;/i)
-  if (path === '/404') {
+  if (path === '/404' || Object.hasOwn(films, path)) {
     assert.match(html, /content="noindex, follow"/)
     assert(!html.includes('rel="canonical"'))
     continue

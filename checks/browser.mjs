@@ -29,8 +29,24 @@ try {
     let submits = 0
     await p.route('**/*', async (r) => {
       const req = r.request()
-      if (req.url() === 'https://api.web3forms.com/submit' && req.method() === 'POST') {
-        assert.equal(req.postDataJSON().email, 'test@example.com')
+      if (req.url().startsWith('https://challenges.cloudflare.com/turnstile/v0/api.js'))
+        return r.fulfill({
+          status: 200,
+          contentType: 'application/javascript',
+          body: `window.turnstile = { render: (host, options) => { window.testTurnstileOptions = options; return 'mock-widget'; }, execute: () => setTimeout(() => window.testTurnstileOptions.callback('mock-turnstile-token'), 0), remove: () => {} }`,
+        })
+      const worker = req.url() === 'https://forms.axeomlabs.in/contact'
+      if ((worker || req.url() === 'https://api.web3forms.com/submit') && req.method() === 'POST') {
+        const payload = req.postDataJSON()
+        assert.equal(payload.email, 'test@example.com')
+        if (worker) {
+          assert.equal(payload.turnstileToken, 'mock-turnstile-token')
+          assert.match(payload.requestId, /^[0-9a-f-]{36}$/i)
+          assert(!payload.access_key)
+        } else {
+          assert(payload.access_key)
+          assert(!payload.turnstileToken)
+        }
         submits++
         return r.fulfill({
           status: submits === 1 ? 503 : 200,

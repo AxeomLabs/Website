@@ -1,3 +1,4 @@
+import { useContactWorker } from '../contactProvider'
 import { brandText } from '../components/brandText'
 import LegalPage from '../components/LegalPage'
 export default function CookiePolicy() {
@@ -15,11 +16,20 @@ export default function CookiePolicy() {
         them to identify you.
       </p>
       <h2>Other services</h2>
-      <p>
-        We use Web3Forms when you submit an enquiry. External sites linked from this website may have their
-        own cookie policies. See our <a href="/privacy-policy">Privacy Policy</a> for details about contact
-        information.
-      </p>
+      {useContactWorker ? (
+        <p>
+          Cloudflare Turnstile loads when you submit an enquiry to help detect automated activity. It processes
+          technical browser and connection signals for this security check. Brevo delivers the enquiry to our
+          team. External sites linked from this website may have their own cookie policies. See our{' '}
+          <a href="/privacy-policy">Privacy Policy</a> for details about contact information.
+        </p>
+      ) : (
+        <p>
+          We use Web3Forms when you submit an enquiry. External sites linked from this website may have their
+          own cookie policies. See our <a href="/privacy-policy">Privacy Policy</a> for details about contact
+          information.
+        </p>
+      )}
       <h2>Questions</h2>
       <p>
         Contact <a href="mailto:founder@axeomlabs.in">{brandText('founder@axeomlabs.in')}</a> with questions about this

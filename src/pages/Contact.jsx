@@ -1,15 +1,21 @@
 import { brandText } from '../components/brandText'
 import { useRef, useState } from 'react'
+import { getContactToken } from '../contactSecurity'
+import { useContactWorker } from '../contactProvider'
 import { Link } from 'react-router-dom'
 import { Arrow, Label } from '../components/Shared'
 
 // Public Web3Forms identifier from the current AxeomLabs contact form.
 const formId = import.meta.env.VITE_WEB3FORMS_KEY || '8d069e2b-4ec5-4e29-94c2-0d8429647ba6'
+const contactEndpoint = useContactWorker ? 'https://forms.axeomlabs.in/contact' : 'https://api.web3forms.com/submit'
+const turnstileSitekey = import.meta.env.VITE_TURNSTILE_SITE_KEY || ''
 const email = 'founder@axeomlabs.in'
 
 export function Enquiry({ home = false }) {
   const [status, setStatus] = useState('idle')
   const pending = useRef(false)
+  const requestId = useRef(null)
+  const turnstileHost = useRef(null)
   const Heading = home ? 'h2' : 'h1'
   async function submit(event) {
     event.preventDefault()
@@ -19,30 +25,33 @@ export function Enquiry({ home = false }) {
     if (data.botcheck) return
     pending.current = true
     setStatus('sending')
-    const controller = new AbortController()
-    const timer = setTimeout(() => controller.abort(), 15000)
     try {
-      const response = await fetch('https://api.web3forms.com/submit', {
+      const subject = data.subject?.trim() || 'Project enquiry'
+      const fields = { name: data.name.trim(), email: data.email.trim(), message: data.message.trim(), botcheck: '' }
+      // Pick one provider at build time. Never retry a submission with a different service.
+      let payload
+      if (useContactWorker) {
+        requestId.current ||= crypto.randomUUID()
+        const turnstileToken = await getContactToken(turnstileHost.current, turnstileSitekey)
+        payload = { ...fields, subject, turnstileToken, requestId: requestId.current }
+      } else {
+        payload = { ...fields, access_key: formId, from_name: 'AxeomLabs website', subject: '[AxeomLabs] ' + subject }
+      }
+      const response = await fetch(contactEndpoint, {
         method: 'POST',
-        signal: controller.signal,
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer',
+        signal: AbortSignal.timeout(30000),
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          access_key: formId,
-          from_name: 'AxeomLabs website',
-          subject: '[AxeomLabs] ' + (data.subject?.trim() || 'Project enquiry'),
-          name: data.name.trim(),
-          email: data.email.trim(),
-          message: data.message.trim(),
-          botcheck: '',
-        }),
+        body: JSON.stringify(payload),
       })
       if (!response.ok || (await response.json()).success !== true) throw new Error('Submission rejected')
       form.reset()
+      requestId.current = null
       setStatus('sent')
     } catch {
       setStatus('error')
     } finally {
-      clearTimeout(timer)
       pending.current = false
     }
   }
@@ -67,6 +76,7 @@ export function Enquiry({ home = false }) {
           aria-busy={status === 'sending'}
           onChange={() => {
             if (status === 'sent') setStatus('idle')
+            if (status === 'error') requestId.current = null
           }}
         >
           <label>
@@ -118,6 +128,7 @@ export function Enquiry({ home = false }) {
               onInput={(e) => e.target.setCustomValidity(e.target.value.trim() ? '' : 'Enter a message.')}
             />
           </label>
+          {useContactWorker && <div className="turnstile-host" ref={turnstileHost} aria-hidden="true" />}
           <input
             type="checkbox"
             name="botcheck"
@@ -130,7 +141,7 @@ export function Enquiry({ home = false }) {
             {status === 'sending' ? 'Sending…' : 'Send message'} <Arrow />
           </button>
           <small>
-            We use Web3Forms to deliver your enquiry. <Link to="/privacy-policy">Privacy policy</Link>
+            We use {useContactWorker ? 'Cloudflare Turnstile and Brevo to protect and deliver' : 'Web3Forms to deliver'} your enquiry. <Link to="/privacy-policy">Privacy policy</Link>
           </small>
           <div role="status" aria-live="polite">
             {status === 'error' && (

@@ -1,7 +1,7 @@
 /* A complete document if scripts are off, filtered or still loading. */
 html:not(.interactive) {
   scroll-behavior: auto;
-  & *,
+  & *:not(.walk-loop),
   & *::after,
   & *::before {
     animation: none !important;
@@ -178,3 +178,5 @@ html:not(.interactive) .mission .hero-text .actions a[href='/contact'],
 .film-link {
   line-height: 1.3;
 }
+
+.turnstile-host { height: 0; overflow: hidden; }

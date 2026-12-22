@@ -191,8 +191,8 @@ export function launch(canvas, controls, onReady, onFailure, context) {
   let frame,
     last = 0,
     dirty = true,
-    visible = false
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
+    visible = !window.IntersectionObserver
+  const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)') ?? { matches: false }
   function resize() {
     width = canvas.clientWidth
     height = canvas.clientHeight
@@ -390,22 +390,24 @@ export function launch(canvas, controls, onReady, onFailure, context) {
     draw(time)
   }
   controls.redraw = request
-  const observer = new IntersectionObserver(([entry]) => {
+  const observer = window.IntersectionObserver && new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting
     request()
   })
-  observer.observe(canvas)
-  const sizeObserver = new ResizeObserver(resize)
-  sizeObserver.observe(canvas)
+  observer?.observe(canvas)
+  const sizeObserver = window.ResizeObserver && new ResizeObserver(resize)
+  if (sizeObserver) sizeObserver.observe(canvas)
+  else window.addEventListener('resize', resize)
   document.addEventListener('visibilitychange', visibility)
-  reduced.addEventListener('change', request)
+  reduced.addEventListener?.('change', request)
   resize()
   return () => {
     cancelAnimationFrame(frame)
-    observer.disconnect()
-    sizeObserver.disconnect()
+    observer?.disconnect()
+    sizeObserver?.disconnect()
+    window.removeEventListener('resize', resize)
     document.removeEventListener('visibilitychange', visibility)
-    reduced.removeEventListener('change', request)
+    reduced.removeEventListener?.('change', request)
     release()
   }
 }

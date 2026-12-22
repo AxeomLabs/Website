@@ -1,4 +1,7 @@
-import { Routes, Route } from 'react-router-dom'
+import { useState } from 'react'
+import FilmPlayer from './components/FilmPlayer'
+import { films } from './films'
+import { Routes, Route, useLocation } from 'react-router-dom'
 import App from './App'
 import Layout from './Layout'
 import Robotics from './pages/Robotics'
@@ -14,8 +17,14 @@ import Contact from './pages/Contact'
 import NotFound from './pages/NotFound'
 
 export default function Website() {
-  return (
-    <Routes>
+  const location = useLocation()
+  const [initialKey] = useState(location.key)
+  const film = Object.hasOwn(films,location.pathname) && films[location.pathname]
+  // A reload or a shared URL renders the same standalone player as the server.
+  const background = film && location.key !== initialKey && location.state?.background
+  if (film && !background) return <FilmPlayer film={film} />
+  return <>
+    <Routes location={background || location}>
       <Route element={<Layout />}>
         <Route path="/" element={<App />} />
         <Route path="/robotics" element={<Robotics />} />
@@ -31,5 +40,6 @@ export default function Website() {
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
-  )
+    {background && <FilmPlayer film={film} overlay />}
+  </>
 }

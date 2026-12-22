@@ -1,3 +1,4 @@
+import { useContactWorker } from '../contactProvider'
 import { brandText } from '../components/brandText'
 import LegalPage from '../components/LegalPage'
 const COMPANY = 'AxeomLabs'
@@ -64,11 +65,23 @@ function PrivacyPolicy() {
       </p>
 
       <h2>6. Third-Party Services</h2>
-      <p>
-        The website uses locally hosted fonts and images. Our hosting provider serves these files. When you
-        submit the contact form, your browser sends the information you provide to Web3Forms for delivery to
-        our team. See the <a href="https://web3forms.com/privacy">Web3Forms privacy policy</a>.
-      </p>
+      {useContactWorker ? (
+        <p>
+          The website uses locally hosted fonts and images. When you submit an enquiry, our contact service
+          validates the fields and sends your name, email address, subject and message to Brevo for delivery to
+          our team. Your email address is used as the reply-to address so we can respond. Brevo processes the
+          message under its <a href="https://www.brevo.com/legal/privacypolicy/">privacy policy</a>. The contact
+          form also uses Cloudflare Turnstile to help detect automated submissions. Turnstile processes technical
+          signals such as your IP address, browser information and the site key and origin. See the{' '}
+          <a href="https://www.cloudflare.com/turnstile-privacy-policy/">Turnstile Privacy Addendum</a>.
+        </p>
+      ) : (
+        <p>
+          The website uses locally hosted fonts and images. Our hosting provider serves these files. When you
+          submit the contact form, your browser sends the information you provide to Web3Forms for delivery to
+          our team. See the <a href="https://web3forms.com/privacy">Web3Forms privacy policy</a>.
+        </p>
+      )}
       <h2>7. Your Rights</h2>
       <p>Depending on your location, you may have the following rights regarding your personal data:</p>
       <ul>

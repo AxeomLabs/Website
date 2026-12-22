@@ -1,5 +1,43 @@
 [
   {
+    "id": "how-thon-doe-walks",
+    "title": "Teaching Thon Doe to walk",
+    "category": "Research update",
+    "author": "harinandan",
+    "date": "2026-12-22",
+    "summary": "A human step starts before the foot leaves the ground. We used motion capture to teach our simulated humanoid how to shift its weight and recover from a push.",
+    "video": "/news/stride.mp4",
+    "poster": "/news/stride.jpg",
+    "caption": "Ten steps from rest, followed by a stop. Recorded in the 75 kg simulation at normal speed.",
+    "detail": "Our first walking tests looked strange. The legs moved, but the rest of the body seemed to be waiting for them to finish. Even before the first step, the robot looked too stiff.",
+    "sections": [
+      {
+        "heading": "Starting with a human step",
+        "paragraphs": [
+          "We took a walking sequence from Carnegie Mellon’s motion capture database and followed the movement of the shoulders, elbows, wrists, torso and head. We also compared the motion of the legs with treadmill recordings from the walking dataset published by Fukuchi and colleagues.",
+          "A person can swing an arm freely. Our model had no way to move the shoulder out to the side or bend the wrist. We added three joints on each arm, bringing the simulation to 39 controlled axes."
+        ]
+      },
+      {
+        "heading": "Finding a stable stride",
+        "paragraphs": [
+          "We varied how far the pelvis rises, how the foot rolls over the toes and how much of the captured arm swing to use. Each candidate had to carry its own weight under gravity and stay within the motors’ limits.",
+          "We then pushed the robot while it was standing. The controller used the motion of the body and the load under each foot to decide whether to step, and in which direction."
+        ],
+        "figure": "steps"
+      },
+      {
+        "heading": "Where it still struggles",
+        "paragraphs": [
+          "The knee still bends too much while the foot supports the body. We got a two-step recovery in one direction. In the other direction, the robot either fell or was still moving too fast at the end of the test.",
+          "All of these tests ran in simulation under Earth gravity. The mass and motor limits are estimates. We haven’t tested a physical prototype."
+        ]
+      }
+    ],
+    "href": "/news/introducing-thon-doe",
+    "link": "Read the original Thon Doe announcement"
+  },
+  {
     "id": "introducing-thon-doe",
     "date": "2026-12-21",
     "author": "harinandan",
@@ -20,6 +58,7 @@
       },
       {
         "heading": "Where we are today",
+        "figure": "reach",
         "paragraphs": [
           "In one of our early simulations, we moved a panel a little farther away. Thon Doe reached out and missed it.",
           "We went back, made some changes and ran the same test again. This time, Thon Doe adjusted its reach and held steady contact with the panel. When we put the panel well out of reach in a separate test, Thon Doe didn’t try to reach it.",

@@ -31,7 +31,10 @@ export async function checkMedia(root, paths) {
     const file = join(root, path)
     const { size } = await stat(file)
     if (ext === 'bin') {
-      assert(path === 'assets/lunar/lroc-1k.bin' && size === 1024 * 512, path + ' is not the expected lunar texture')
+      if (path === 'news/stride.bin') {
+        const points = await readFile(file)
+        assert(size === 664652 && points.readUInt32LE(0) === 44000 && points.readUInt32LE(4) === 180 && points.readUInt32LE(8) === 26, 'Unexpected stride sample layout')
+      } else assert(path === 'assets/lunar/lroc-1k.bin' && size === 1024 * 512, path + ' is not the expected lunar texture')
     } else {
       const limit = videos.has(ext) ? 16 : 4
       assert(size > 0 && size <= limit * MiB, path + ' must be nonempty and at most ' + limit + ' MiB')

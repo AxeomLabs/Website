@@ -114,6 +114,9 @@ header.scrolled, header.menu-open { background: #07090cf2; backdrop-filter: blur
 .counter { gap: 14px; margin-left: 17px; color: #acb1bc; font-size: 12px }
 .track { display: block; width: 108px; height: 2px; background: #fff4 }
 .track span { display: block; height: 100%; width: 33.3333%; background: #fff; transition: transform .45s }
+.track .progress-0 { transform: translateX(0%) }
+.track .progress-1 { transform: translateX(100%) }
+.track .progress-2 { transform: translateX(200%) }
 .caption { gap: 20px; min-height: 44px; color: #e3e8ee; text-shadow: 0 1px 5px #000; letter-spacing: .14em }
 .caption:hover { color: var(--blue) }
 .page-hero { padding-block: calc(var(--header) + var(--space)) var(--space); border-bottom: 1px solid var(--line) }
@@ -211,13 +214,13 @@ footer { background: #040507; color: #c5cad2; font-size: 15px }
 
 /* Dialogs */
 html:has(dialog[open]) { overflow: hidden }
-dialog { margin: auto; color: white; background: var(--panel); border: 1px solid #ffffff2e; padding: 42px; width: min(560px, 92vw); max-height: 90dvh; overflow-wrap: anywhere }
+dialog { margin: auto; color: white; background: var(--panel); border: 1px solid #ffffff2e; padding: 42px; width: min(560px, 92vw); max-height: 90vh; max-height: 90dvh; overflow-y: auto; overflow-wrap: anywhere }
 dialog::backdrop { background: #020409e6 }
 dialog h2 { font-size: 34px }
 .close { position: absolute; top: 10px; right: 10px; font-size: 28px; height: 44px; width: 44px; background: #05070ac9; color: white; border-radius: 50% }
 dialog p { font-size: 16px }
 .viewer { width: fit-content; max-width: 96vw; padding: 0; border: 0; background: #05070a }
-.viewer img { width: auto; max-width: 96vw; max-height: 74dvh; object-fit: contain; margin-inline: auto }
+.viewer img { width: auto; max-width: 96vw; max-height: 74vh; max-height: 74dvh; object-fit: contain; margin-inline: auto }
 .viewer-bottom { padding: 22px; gap: 36px; justify-content: space-between; line-height: 1.5 }
 .viewer-bottom p { font-size: 14px; margin-top: 3px }
 
@@ -243,7 +246,7 @@ dialog p { font-size: 16px }
   .toggle span { width: 23px; height: 1.5px; background: white; transition: transform .25s }
   .menu-open .toggle span:first-child { transform: translateY(3.75px) rotate(45deg) }
   .menu-open .toggle span:last-child { transform: translateY(-3.75px) rotate(-45deg) }
-  .nav nav { display: none; position: absolute; top: 100%; inset-inline: 0; background: var(--ink); max-height: calc(100dvh - var(--header)); overflow-y: auto; padding: 12px var(--gutter) 30px; border-bottom: 1px solid var(--line) }
+  .nav nav { display: none; position: absolute; top: 100%; inset-inline: 0; background: var(--ink); max-height: calc(100vh - var(--header)); max-height: calc(100dvh - var(--header)); overflow-y: auto; overscroll-behavior: contain; padding: 12px var(--gutter) calc(30px + env(safe-area-inset-bottom, 0px)); border-bottom: 1px solid var(--line) }
   .menu-open nav { display: block }
   .nav nav a { display: block; font-size: 23px; border-top: 1px solid var(--line); padding: 16px 0 }
   .nav nav .active::before { left: auto; right: 10px }
@@ -369,4 +372,14 @@ dialog p { font-size: 16px }
   white-space: nowrap;
   position: relative;
   top: .306em;
+}
+
+/* Let browser chrome expand without changing header height mid-scroll. */
+@supports (height: 1svh) {
+  @media (max-width: 650px) {
+    :root { --header: clamp(52px, calc(25svh - 108px), 67px) }
+  }
+  @media (min-width: 651px) and (max-width: 890px) {
+    :root { --header: clamp(52px, calc(25svh - 70px), 70px) }
+  }
 }

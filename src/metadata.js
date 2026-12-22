@@ -5,63 +5,63 @@ import { FOUNDERS } from './company.js'
 export const origin = 'https://www.axeomlabs.in'
 export const pages = {
   '/': [
-    'AxeomLabs | Space Infrastructure, Communications & Computing',
+    'AXEOMLABS | Space Infrastructure, Communications & Computing',
     'AxeomLabs is designing orbital relays and local data centers for lunar and Martian missions, with a focus on infrastructure that multiple operators can share.',
   ],
   '/robotics': [
-    'Planetary Robotics | AxeomLabs',
+    'Planetary Robotics | AXEOMLABS',
     'AxeomLabs explores how robots could coordinate surface construction, recover equipment and retrieve samples on the Moon and Mars.',
     'Robotics',
   ],
   '/research': [
-    'Mission Autonomy Research | AxeomLabs',
+    'Mission Autonomy Research | AXEOMLABS',
     'Our research addresses bandwidth allocation, data synchronization and the limits of autonomous operations during gaps in contact with Earth.',
     'Research',
   ],
   '/systems': [
-    'Space Communications & Local Data Centers | AxeomLabs',
+    'Space Communications & Local Data Centers | AXEOMLABS',
     'The proposed AxeomLabs network combines orbital communications, local data processing and mission scheduling for operations on the Moon and Mars.',
     'Systems',
   ],
   '/news': [
-    'News & Events | AxeomLabs',
+    'News & Events | AXEOMLABS',
     'Follow PNQN 1 aircraft development, watch research films and explore project milestones, events and announcements from AxeomLabs.',
     'News & Events',
     'CollectionPage',
   ],
   '/founders': [
-    'AxeomLabs Founders | Harinandan J V & Abhishek A S',
+    'AXEOMLABS Founders | Harinandan J V & Abhishek A S',
     'Harinandan J V and Abhishek A S founded AxeomLabs in 2024 to develop communications and computing infrastructure for space missions.',
     'Founders',
     'AboutPage',
   ],
   '/contact': [
-    'Contact AxeomLabs | Space Missions & Research',
+    'Contact AXEOMLABS | Space Missions & Research',
     'Contact AxeomLabs about mission requirements, research collaborations and partnerships in space communications, computing and robotics.',
     'Contact',
     'ContactPage',
   ],
   '/privacy-policy': [
-    'Privacy Policy | AxeomLabs',
+    'Privacy Policy | AXEOMLABS',
     'Learn what information AxeomLabs receives through enquiries, how we use and retain it, and how to contact us about your data.',
     'Privacy Policy',
   ],
   '/terms-of-service': [
-    'Terms of Service | AxeomLabs',
+    'Terms of Service | AXEOMLABS',
     'Read the terms for using the AxeomLabs website, contacting the team and accessing our space infrastructure research and engineering materials.',
     'Terms of Service',
   ],
   '/cookie-policy': [
-    'Cookie Policy | AxeomLabs',
+    'Cookie Policy | AXEOMLABS',
     'Find out how the AxeomLabs website handles cookies, browser storage and third-party services.',
     'Cookie Policy',
   ],
 }
 for (const story of news) {
-  pages[storyPath(story)] = [story.title + ' | AxeomLabs', story.summary, story.title]
+  pages[storyPath(story)] = [story.title + ' | AXEOMLABS', story.summary, story.title]
 }
 const missing = [
-  'Page Not Found | AxeomLabs',
+  'Page Not Found | AXEOMLABS',
   'This page could not be found. Return to the AxeomLabs homepage.',
 ]
 const orgId = origin + '/#organization',
@@ -172,7 +172,7 @@ export function headMarkup(path) {
     tags.push('<link data-page rel="canonical" href="' + url + '">')
     const properties = {
       'og:type': story ? 'article' : 'website',
-      'og:site_name': 'AxeomLabs',
+      'og:site_name': 'AXEOMLABS',
       'og:url': url,
       'og:title': title,
       'og:description': description,

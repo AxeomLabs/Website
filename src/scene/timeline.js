@@ -13,7 +13,7 @@ export function bindStory(el, controls) {
   const chapters = [...el.querySelectorAll('.chapter')]
   const markers = [...el.querySelectorAll('.chapter-stop')]
   const links = [...el.querySelectorAll('.chapter-nav a')]
-  const media = matchMedia('(prefers-reduced-motion: reduce)')
+  const media = window.matchMedia?.('(prefers-reduced-motion: reduce)') ?? { matches: false }
   let target = 0,
     position = 0,
     start = 0,
@@ -155,28 +155,28 @@ export function bindStory(el, controls) {
       resize()
     }
   }
-  const observer = new ResizeObserver(resize)
+  const observer = window.ResizeObserver && new ResizeObserver(resize)
   resize()
-  observer.observe(el)
+  observer?.observe(el)
   window.addEventListener('resize', viewportChanged)
   window.addEventListener('scroll', scroll, { passive: true })
   window.addEventListener('wheel', cancel, { passive: true })
   window.addEventListener('touchstart', cancel, { passive: true })
   window.addEventListener('keydown', cancel)
   window.addEventListener('popstate', cancel)
-  media.addEventListener('change', resize)
+  media.addEventListener?.('change', resize)
   el.addEventListener('click', jump)
   el.addEventListener('focusin', focus)
   return () => {
     cancelAnimationFrame(raf)
-    observer.disconnect()
+    observer?.disconnect()
     window.removeEventListener('resize', viewportChanged)
     window.removeEventListener('scroll', scroll)
     window.removeEventListener('wheel', cancel)
     window.removeEventListener('touchstart', cancel)
     window.removeEventListener('keydown', cancel)
     window.removeEventListener('popstate', cancel)
-    media.removeEventListener('change', resize)
+    media.removeEventListener?.('change', resize)
     el.removeEventListener('click', jump)
     el.removeEventListener('focusin', focus)
   }

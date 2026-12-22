@@ -1,3 +1,4 @@
+import { FilmLink } from './FilmPlayer'
 import { brandText } from './brandText'
 import { bindStory } from '../scene/timeline'
 import { createView, useModelEvents, mountModel } from '../scene/interact'
@@ -55,7 +56,7 @@ export default function Mission() {
   return (
     <div ref={section} className={'mission' + (ready ? ' rendered' : ready === false ? ' still' : '')}>
       {steps.map(([id], i) => (
-        <div key={id} className="chapter-stop" aria-hidden="true" style={{ '--beat': i }} id={id} />
+        <div key={id} className={`chapter-stop beat-${i}`} aria-hidden="true" id={id} />
       ))}
       <div className="stage">
         <div className="stage-backdrop" />
@@ -138,9 +139,9 @@ export default function Mission() {
                 <Link className="inline" to="/systems">
                   Our systems <Arrow direction="diagonal" />
                 </Link>
-                <a className="inline film-link" href="/assets/mission.mp4">
+                <FilmLink className="inline film-link" to="/watch-mission">
                   Play 3D film <Arrow direction="diagonal" />
-                </a>
+                </FilmLink>
               </div>
             </div>
           </div>

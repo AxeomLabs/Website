@@ -45,7 +45,7 @@ function Gallery() {
       <span className="counter mono">
         0{index + 1}
         <span className="track">
-          <span style={{ transform: 'translateX(' + index * 100 + '%)' }} />
+          <span className={'slide-progress progress-' + index} />
         </span>
         0{photos.length}
       </span>
