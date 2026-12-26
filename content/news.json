@@ -5,7 +5,7 @@
     "category": "Research update",
     "author": "harinandan",
     "date": "2026-12-22",
-    "summary": "A human step starts before the foot leaves the ground. We used motion capture to teach our simulated humanoid how to shift its weight and recover from a push.",
+    "summary": "A human step starts before the foot leaves the ground. In a follow-up simulation, Thon Doe regained its balance after a push to either side.",
     "video": "/news/stride.mp4",
     "poster": "/news/stride.jpg",
     "caption": "Ten steps from rest, followed by a stop. Recorded in the 75 kg simulation at normal speed.",
@@ -31,6 +31,13 @@
         "paragraphs": [
           "The knee still bends too much while the foot supports the body. We got a two-step recovery in one direction. In the other direction, the robot either fell or was still moving too fast at the end of the test.",
           "All of these tests ran in simulation under Earth gravity. The mass and motor limits are estimates. We haven’t tested a physical prototype."
+        ]
+      },
+      {
+        "heading": "Follow-up, 26 December 2026",
+        "paragraphs": [
+          "The first time we tried the two-step recovery, it worked in one direction. Could Thon Doe do the same thing on the other side?",
+          "In a second set of simulations on 22 December, the model recovered in both directions. It still lost its balance under a stronger push. The films and graphs above show the earlier trials. We haven’t tested the recovery on a physical robot."
         ]
       }
     ],

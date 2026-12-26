@@ -12,6 +12,6 @@
   "pair": {
     "name": "90 N · Two steps",
     "caption": "The left foot took weight again at 3.29 s. The right foot then moved 79 mm in the same direction.",
-    "note": "In this experiment we let the controller take another step if the body was still moving sideways as the first foot took weight. We have only verified it stepping to the left."
+    "note": "In this experiment we let the controller take another step if the body was still moving sideways as the first foot took weight. In this first set of trials, it recovered only to the left."
   }
 }
